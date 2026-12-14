@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CaudexCare プライバシーポリシー | Up the Moon LLC</title>
-<meta name="description" content="CaudexCare アプリのプライバシーポリシー。植物データの Supabase 保存、PostHog 行動分析、データ保存期間について。">
+<meta name="description" content="CaudexCare アプリのプライバシーポリシー。植物の記録、天気と位置情報、クラウド同期、購入、退会の取り扱いについて。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -45,84 +45,94 @@
 
 <section class="block">
   <article class="article">
-    <p>Up the Moon合同会社（以下「当社」）は、iOS アプリ「CaudexCare」（以下「本アプリ」）におけるお客様の情報を、以下の方針に基づき適切に取り扱います。</p>
+    <p><a href="#english" style="color:var(--gold);">English</a></p>
+    <p>Up the Moon合同会社（以下「当社」）は、CaudexCare（以下「本アプリ」）で、植物の管理、天気の表示、利用者が選んだクラウド同期、購入・復元およびサポートに必要な情報を次のとおり取り扱います。</p>
 
-    <h2>第1条（収集する情報）</h2>
-    <p>本アプリは以下の情報を取り扱います。</p>
+    <h2>1. 利用目的、植物の記録とアカウント</h2>
+    <p>情報は、植物の管理と水やりの案内、天気の表示、アカウント認証と利用者が選んだ同期、登録提案の受付、購入・復元と利用資格の管理、購入状況の把握、不具合対応・お問い合わせ、法令への対応に使います。</p>
+    <p>植物の名称、分類、購入日、水やりの日付、管理メモ、登録した写真は、お使いの端末に保存できます。プレミアムのクラウド同期を利用する場合は、アカウント識別子、植物情報、水やりの履歴、メモおよび写真の端末内参照を Supabase に送信します。現在の対象版では植物写真の画像ファイル自体をクラウド同期しないため、別の端末に写真が自動で復元されることはありません。写真を選んだり撮影したりするとき、本アプリは写真のEXIFを取得項目として指定せず、撮影時の位置情報を取り出して利用しません。端末に取り込んだ画像ファイル自体には、位置情報などのEXIFが残る場合があります。</p>
+    <p>アカウント機能では、対応する端末上の Apple または Google のサインインを使います。認証事業者が提供する識別子、メールアドレス、提供される場合の表示名を、本人確認、アカウント管理およびクラウド同期に使います。植物の登録提案機能を利用した場合、入力した名称・分類候補・補足とアカウント識別子を提案の受付と結果の表示に利用します。</p>
+
+    <h2>2. 天気と位置情報</h2>
+    <p>iOS 1.2.7 と Android 1.2.6 では、天気の取得に気象庁と Open-Meteo を使います。気象庁には予報地域を表すコードを送ります。現在地で天気を表示する機能を許可した場合、端末から得た緯度・経度を Open-Meteo の予報サービスへ送ります。精度は端末の位置情報設定によります。手動で地域を選んだ場合も、設定された地域を表す座標を送ることがあります。位置情報の許可は端末設定から変更できます。Open-Meteo は、IPアドレスや座標を含み得るリクエストログを同社のポリシーに基づいて処理します。認証用のアカウント情報を天気の照会に付けません。</p>
+
+    <h2>3. 課金、委託先、保存する地域</h2>
     <ul>
-      <li><strong>植物コレクションデータ</strong>（種別・登録日・水やり履歴・観察ノート・写真）— Supabase（後述）に保存。</li>
-      <li><strong>端末情報</strong>（iOS バージョン・アプリバージョン・端末モデル）— 行動分析および不具合対応のため。</li>
-      <li><strong>アプリ操作ログ</strong>（画面遷移・機能使用回数・登録植物数）— 匿名識別子（UUID）と紐づけて行動分析ツールに送信。</li>
-      <li><strong>課金状態</strong>（Pro プラン加入有無）— RevenueCat 経由で管理（v1.4 以降）。</li>
-      <li><strong>お問い合わせ内容</strong>（任意のメールアドレス・本文）— アプリ内お問い合わせ機能使用時のみ。</li>
+      <li>Supabase は、アカウント認証、植物の記録および登録提案のクラウド処理を受託します。主データベースの保存地域は日本・東京です。</li>
+      <li>Apple と Google は、対応するOSでの認証、ストア購入・復元を取り扱います。RevenueCat は、購入履歴、購読状態および購入者の識別子等により機能の利用資格を管理します。RevenueCat がアクセス元から国を推定する場合があります。ストアと課金管理の処理・保存は各事業者の定める地域（日本国外を含む場合があります）で行われます。クレジットカード番号を本アプリが直接取得することはありません。</li>
+      <li>気象庁は日本の予報を、Open-Meteo GmbH（ドイツ）は座標を使う予報を提供します。Open-Meteo のログ等の保存場所と保持は同社のポリシーに従います。ここでの事業者所在地は個々のログの保存国を意味しません。</li>
     </ul>
-    <p>本アプリは <strong>ユーザーの氏名・住所・電話番号などの個人識別情報は取得しません</strong>。Supabase 認証は匿名認証（anonymous sign-in）を使用し、メールアドレス・パスワード登録は不要です。</p>
+    <p>各事業者のプライバシー情報をご参照ください。<a href="https://supabase.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);">Supabase</a> <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener" style="color:var(--gold);">Apple</a> <a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener" style="color:var(--gold);">Google</a> <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener" style="color:var(--gold);">RevenueCat</a> <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener" style="color:var(--gold);">Open-Meteo</a></p>
 
-    <h2>第2条（植物写真・位置情報の取り扱い）</h2>
-    <p>本アプリは写真の <strong>EXIF メタデータ（GPS 位置情報・撮影機種等）を読み取り時に明示的に除去</strong>します。希少植物の所在地が漏れる事故を防ぐためです。</p>
-    <p>写真は Supabase Storage に保存され、お客様のみが閲覧可能です（Row Level Security により厳格に制御）。第三者には開示されません。</p>
+    <h2>4. 保持、削除とお問い合わせ</h2>
+    <p>端末に保存した記録は利用者が管理します。クラウドに同期した記録は、同期サービスの提供、記録管理、問い合わせへの対応に必要な間保持します。アカウントの削除は、サインイン後に設定から手続きできます。手続きが完了すると、クラウドの主データベースから本アプリのアカウント、同期した植物と水やりの記録、そのアカウントで送信した植物の登録提案がその場で削除されます。端末のデータ、ストアや課金管理事業者が保持する取引記録、外部の天気サービスのログには、それぞれ別の処理や保持規則が適用されます。事業者のバックアップには、事業者の保持規則が適用されます。</p>
+    <p>アプリをアンインストールしただけではクラウドのアカウントは削除されません。お問い合わせ履歴は受信から3年間保存した後に削除します。購読の解約は購入したストアで行ってください。退会の手順は下記をご覧ください。<a href="../../privacy/caudexcare/delete-account/" style="color:var(--gold);">CaudexCare アカウント削除</a></p>
 
-    <h2>第3条（利用目的）</h2>
+    <h2>5. 第三者への提供</h2>
+    <p>当社は、事前の同意がある場合、法令に基づく場合、人の生命・身体・財産を守るために必要で、本人の同意を得ることが難しく、法令が認める場合、または業務委託先へ委託業務に必要な範囲で渡す場合に、個人情報を提供します。現在地を使った予報では、位置情報の許可を得た場合に予報事業者へ座標を送ります。</p>
+
+    <h2>6. 個人情報についてのご請求</h2>
+    <p>当社が取り扱うご本人の個人情報について、開示、訂正、削除、利用停止などを請求できます。下記の窓口で本人確認に必要な情報をご案内し、適用される法令に従って合理的な期間内に対応します。</p>
+    <p>欧州経済領域のGDPRまたは英国GDPRが適用される場合、アクセス、訂正、消去、処理の制限、データポータビリティ、異議申立て、同意の撤回や監督機関への苦情申立てができます。法令に基づく例外が適用される場合があります。</p>
+    <p>カリフォルニア州の CCPA が適用される場合、収集・使用・提供に関する説明の請求、訂正、削除、販売や広告目的の共有のオプトアウト、法令が定める機微な個人情報の利用・開示の制限、不利益を受けずに権利を行使することができます。ご請求は以下の窓口で受け付けます。</p>
+
+    <h2>7. 13歳未満のお子様</h2>
+    <p>本アプリは13歳未満のお子様による利用を想定していません。13歳未満のお子様の個人情報を意図的に取得することはありません。該当する情報が送信されたことが分かった場合は、当社へご連絡ください。</p>
+
+    <h2>8. お問い合わせ</h2>
+    <p>Up the Moon合同会社<br>〒470-0162 愛知県愛知郡東郷町大字春木字太子30番地 センチュリー太子別棟店舗2B<br>メール support@upthemoon.co.jp</p>
+    <p><a href="../../contact.html" style="color:var(--gold);">お問い合わせフォーム</a></p>
+
+    <h2>9. 改定</h2>
+    <p>改定後の内容はこのページに掲載します。重要な変更はアプリの起動時にお知らせします。</p>
+
+    <hr>
+    <div id="english" lang="en">
+    <h2>CaudexCare Privacy Policy</h2>
+    <p>Up the Moon LLC (“we”) uses the information described below to provide CaudexCare, display weather, offer optional cloud sync, manage purchase access, and provide support.</p>
+
+    <h2>1. Purposes, plant records, and accounts</h2>
+    <p>We use information to manage plant records, provide watering reminders and weather, authenticate accounts and provide optional sync, handle plant suggestions, manage purchase access and restoration, review purchase activity, troubleshoot and provide support, and comply with the law.</p>
+    <p>Your device can store plant names and categories, purchase dates, watering dates, care notes, and the photos you add. If you use premium cloud sync, we send an account identifier, plant records, watering history, notes, and on-device references to photos to Supabase. The covered releases do not sync the photo files themselves, so photos are not automatically restored to another device. When you select or take a photo, the app does not request EXIF metadata or extract the location where the photo was taken. The image file imported onto your device can still contain embedded EXIF metadata, including location.</p>
+    <p>Account features use Apple or Google sign-in on supported devices. We use the identifier, email address, and display name, when supplied by your sign-in provider, to authenticate you, manage your account, and provide cloud sync. If you submit a plant suggestion, we use the name, suggested category, notes, and account identifier to handle the submission and display its status.</p>
+
+    <h2>2. Weather and location</h2>
+    <p>iOS 1.2.7 and Android 1.2.6 use the Japan Meteorological Agency and Open-Meteo. We send a forecast-area code to the Japan Meteorological Agency. If you permit weather based on your current location, we send the latitude and longitude obtained by your device to Open-Meteo. The precision depends on your device settings. If you select a region manually, we may send coordinates representing that region. You can change location permission in your device settings. Open-Meteo processes request logs that may contain your IP address and coordinates under its own policy. We do not attach your sign-in details to weather requests.</p>
+
+    <h2>3. Purchases, service providers, and storage regions</h2>
     <ul>
-      <li>本アプリの機能提供（植物コレクション管理・水やりリマインダー・天気連動ケアアドバイス）</li>
-      <li>不具合対応・カスタマーサポート</li>
-      <li>利用状況の分析・サービス改善</li>
-      <li>課金状態の管理（v1.4 以降の Pro プラン）</li>
-      <li>法令に基づく対応</li>
+      <li>Supabase supports account authentication, cloud plant records, and plant suggestions. The production database is hosted in Tokyo, Japan.</li>
+      <li>Apple and Google provide sign-in, store purchases, and restoration on their respective platforms. RevenueCat uses purchase history, subscription status, and purchaser identifiers to determine access. RevenueCat may infer the country from the network address. The stores and purchase-management providers process and store data in locations determined by those providers, which may include locations outside Japan. The app does not directly obtain your card number.</li>
+      <li>The Japan Meteorological Agency provides forecasts for Japan. Open-Meteo GmbH, based in Germany, provides forecasts from coordinates. Open-Meteo handles log storage and retention under its own policy. Its place of business does not establish where every log is stored.</li>
     </ul>
+    <p>See the providers’ privacy information. <a href="https://supabase.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);">Supabase</a> <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener" style="color:var(--gold);">Apple</a> <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener" style="color:var(--gold);">Google</a> <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener" style="color:var(--gold);">RevenueCat</a> <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener" style="color:var(--gold);">Open-Meteo</a></p>
 
-    <h2>第4条（第三者への提供）</h2>
-    <p>当社は、お客様の事前同意を得ずに個人情報を第三者に提供しません。ただし、以下の場合は除きます。</p>
-    <ul>
-      <li>法令に基づく場合</li>
-      <li>人の生命・身体・財産の保護のために必要な場合</li>
-      <li>業務委託先に必要な範囲で提供する場合（下記「外部サービス」参照）</li>
-    </ul>
+    <h2>4. Retention, deletion, and contact</h2>
+    <p>You manage records stored on your device. We keep synced records for as long as necessary to operate cloud sync, maintain your records, and respond to requests. To delete an account, sign in and use the deletion option in Settings. When the request completes, the app account, its synced plant and watering records, and the plant suggestions you submitted with it are deleted from the primary cloud database immediately. Data stored on your device, transaction records kept by stores or purchase-management providers, and logs kept by weather providers follow separate rules or deletion procedures. Service providers' backups follow their own retention policies.</p>
+    <p>Uninstalling the app alone does not delete the cloud account. We retain support inquiries for three years from receipt and then delete them. Cancel a subscription in the store where you purchased it. The deletion page explains how to delete your account. <a href="../../privacy/caudexcare/delete-account/" style="color:var(--gold);">CaudexCare account deletion</a></p>
 
-    <h2>第5条（外部サービスの利用）</h2>
-    <p>本アプリは以下の外部サービスを利用しています。各サービスのプライバシーポリシーも併せてご確認ください。</p>
-    <ul>
-      <li><strong>Supabase Inc.</strong>（データ保存・認証）— 植物コレクションデータの保存先。AWS 東京リージョン。<a href="https://supabase.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);">Supabase Privacy Policy</a></li>
-      <li><strong>PostHog Inc.</strong>（行動分析・EU リージョン）— 匿名 distinctId（UUID）+ 端末情報 + 操作ログを送信。<a href="https://posthog.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);">PostHog Privacy Policy</a></li>
-      <li><strong>RevenueCat, Inc.</strong>（課金管理・v1.4 以降）— Apple App Store のレシート情報を経由して管理。<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);">RevenueCat Privacy Policy</a></li>
-      <li><strong>Apple Inc.</strong>（App Store 配信・課金・WeatherKit）— アプリの配信、アプリ内課金、天気情報の取得に Apple のシステムを使用します。<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener" style="color:var(--gold);">Apple Privacy Policy</a></li>
-    </ul>
+    <h2>5. Disclosure to other parties</h2>
+    <p>We disclose personal information with your prior consent, when required by law, when a disclosure is necessary to protect life, health, or property, consent is difficult to obtain, and the law permits the disclosure, or to providers to the extent needed for the work they perform for us. When you allow location-based weather, we send coordinates to the weather provider as described above.</p>
 
-    <h2>第6条（行動分析の opt-out）</h2>
-    <p>本アプリの行動分析機能は、初期設定では <strong>「ON」</strong> となっています。本アプリ「設定」画面の「使用状況の分析を許可する」スイッチで <strong>いつでも OFF にできます</strong>。OFF にすると、それ以降のデータは PostHog に送信されません。</p>
-    <p>分析に使用される識別子は匿名 UUID であり、お客様の氏名・メールアドレス・端末固有 ID（IDFA 等）とは紐づきません。IP アドレスは PostHog 側で匿名化されます。</p>
+    <h2>6. Requests about your personal information</h2>
+    <p>You can request access to, correction or deletion of, or suspension of the use of personal information we handle about you. Contact us below. We will explain what we need to verify your identity and respond within a reasonable period under applicable law.</p>
+    <p>Where the EEA GDPR or UK GDPR applies, you may have rights to access, correct, or erase personal data, restrict or object to processing, receive a portable copy, withdraw consent, and complain to a supervisory authority. Legal exceptions may apply.</p>
+    <p>Where California’s CCPA applies, you may have rights to know how personal information is collected, used, or disclosed, ask for correction or deletion, opt out of sale or sharing for cross-context behavioral advertising, limit certain use and disclosure of sensitive personal information, and exercise your rights without discrimination. Contact us below to make a request.</p>
 
-    <h2>第7条（データの保存期間）</h2>
-    <ul>
-      <li>植物コレクションデータ（Supabase）— アカウント削除またはアンインストール後 30日以内に完全削除</li>
-      <li>行動分析データ（PostHog）— 2年間（PostHog 側のデフォルト保存期間）</li>
-      <li>お問い合わせ履歴 — 受信から3年間</li>
-    </ul>
+    <h2>7. Children under 13</h2>
+    <p>The app is intended for users aged 13 or older. We do not knowingly collect personal information from children under 13. Contact us if you learn that such information has been submitted.</p>
 
-    <h2>第8条（個人情報の開示・訂正・削除）</h2>
-    <p>植物コレクションデータの全削除をご希望の場合は、本アプリ「設定」画面の「アカウント削除」、またはお問い合わせ窓口からご連絡ください。本人確認の上、合理的な期間内に対応いたします。</p>
+    <h2>8. Contact</h2>
+    <p>Up the Moon LLC<br>Century Taishi Annex, Unit 2B, 30 Taishi, Haruki, Togo-cho, Aichi-gun, Aichi 470-0162, Japan<br>Email support@upthemoon.co.jp</p>
+    <p><a href="../../contact.html" style="color:var(--gold);">Contact form</a></p>
 
-    <h2>第9条（GDPR・CCPA への対応）</h2>
-    <p>欧州経済領域（EEA）・英国・カリフォルニア州にお住まいのお客様には、GDPR・CCPA に基づく権利（データへのアクセス・訂正・削除・処理の制限・データポータビリティ等）が認められます。これらの権利行使については、お問い合わせ窓口までご連絡ください。</p>
-    <p>本アプリの行動分析データは、PostHog Inc. の EU リージョンサーバー（オランダ・アイルランド）に保存されます。植物コレクションデータは Supabase の東京リージョンに保存されます。</p>
-
-    <h2>第10条（13歳未満のユーザーについて）</h2>
-    <p>本アプリは <strong>13歳未満のお子様による利用を想定していません</strong>。本アプリは App Store のレーティング「4+」ですが、Apple Kids Category には分類されておらず、子供向けに設計・販売されているものではありません。</p>
-
-    <h2>第11条（お問い合わせ窓口）</h2>
-    <p>
-      Up the Moon合同会社<br>
-      〒470-0162 愛知県愛知郡東郷町大字春木字太子30番地 センチュリー太子別棟店舗2B<br>
-      お問い合わせ: <a href="../../contact.html" style="color:var(--gold);">お問い合わせフォーム</a> / <a href="mailto:support@upthemoon.co.jp?subject=%E3%80%90CaudexCare%E3%80%91%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" style="color:var(--gold);">support@upthemoon.co.jp</a>
-    </p>
-
-    <h2>第12条（改定）</h2>
-    <p>当社は必要に応じて本ポリシーを改定することがあります。重要な変更がある場合は、本アプリ起動時に通知します。改定後の内容は本ページにて公表します。</p>
+    <h2>9. Changes to this policy</h2>
+    <p>We publish updates on this page. We will notify you of material changes when you open the app.</p>
+    </div>
 
     <hr>
     <p style="text-align: right; color: var(--gray-400); font-size: 13px;">
-      最終更新: 2026年5月28日<br>
-      アプリバージョン: v1.2 以降<br>
+      最終更新 / Last updated: 2026年12月14日 (December 14, 2026)<br>
       Up the Moon合同会社
     </p>
   </article>
