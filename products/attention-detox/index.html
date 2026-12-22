@@ -10,80 +10,50 @@
 <meta name="description" content="アテンションデトックス (Attention Detox) は、スマホを禁止せず、使いすぎた時間を見える化して「最後は自分で決める」iOS アプリ。広告なし・データは端末内・トラッキングなし。学生・勉強中の方への応援プラン (STUDENT50) もご案内。Up the Moon LLC 提供。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css">
-<noscript><style>.cursor,.cursor-goo-defs{display:none!important;}</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#F2F2F7;--ink:#1C1A29;--sub:#5F5C70;--main:#7C5DE8;--link:#6A4AD9;--line:#DAD8E4}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"M PLUS 1","Hiragino Sans",sans-serif;background:var(--ground);color:var(--ink);font-size:16px;line-height:1.9;font-feature-settings:"palt";word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}a{color:var(--link)}.nb{display:inline-block}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:32px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;font-size:14px}
+.top a{color:inherit;text-decoration:none}.top a:hover{text-decoration:underline}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px}.brand img{width:32px;height:32px;border-radius:8px}
+.top nav{display:flex;gap:28px}
+h1,h2,h3{font-weight:700;text-wrap:balance}h1{line-height:1.4}h2{font-size:clamp(25px,2.8vw,36px);line-height:1.5}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:4px 28px;border-radius:12px;background:var(--main);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(.92)}
+.sub{color:var(--sub);font-size:14px}ul{padding-left:1.2em}
+footer{padding-block:36px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px}
+@media(max-width:820px){.wrap{padding-inline:20px}.top nav{display:none}.stores{display:grid}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{line-height:2}h1{font-size:clamp(32px,4.2vw,50px);line-height:1.55}
+.hero{padding-block:72px 0;text-align:center}.hero p{margin:22px auto 0;max-width:32em}.hero .stores{justify-content:center}
+.hero .shot{margin:64px auto 0;max-width:460px;height:620px;overflow:hidden;border-radius:36px 36px 0 0;box-shadow:0 -1px 0 var(--line),0 24px 80px rgba(70,50,140,.14)}
+.kind{background:#fff}.kind .wrap{padding-block:128px;max-width:820px}.kind p{margin-top:22px}
+.steps{padding-block:128px;display:grid;gap:120px}.row{display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:center}
+.row p{margin-top:18px;max-width:27em}.row img{border-radius:24px}.solo{max-width:660px}.solo p{margin-top:18px}
+.data{background:#12131C;color:#EDEDF4}.data .wrap{padding-block:112px;max-width:820px}.data p{margin-top:20px;color:#C9C9D8}
+.price,.student,.help{padding-block:88px}.price .wrap,.student .wrap,.help .wrap{display:grid;grid-template-columns:260px 1fr;gap:64px}
+.price{background:#fff}.amt{font-size:22px;font-weight:700;line-height:1.7}.student h2{font-size:22px}.student p{margin-bottom:18px}.student ul{margin-bottom:22px}
+@media(max-width:820px){.hero{padding-top:36px}.hero .shot{height:520px;max-width:340px;border-radius:28px 28px 0 0;margin-top:48px}.kind .wrap,.steps,.data .wrap{padding-block:84px}.steps{gap:80px}.row,.price .wrap,.student .wrap,.help .wrap{grid-template-columns:1fr;gap:30px}}
+</style>
 </head>
 <body>
-
-<svg class="cursor-goo-defs" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none;">
-  <defs>
-    <filter id="cursor-goo">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
-      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo"/>
-      <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
-    </filter>
-  </defs>
-</svg>
-
-<div class="cursor" aria-hidden="true">
-  <div class="cursor-ring"></div>
-  <div class="cursor-dot"></div>
-</div>
-
-<header class="site-header">
-  <nav class="nav">
-    <a href="/" class="brand"><img src="../../assets/logo_light_128.png" alt="Up the Moon"><span>Up the Moon</span></a>
-    <button class="nav-toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="primary-nav">≡</button>
-    <div class="nav-links" id="primary-nav">
-      <a href="../../about.html">About</a>
-      <a href="../../services.html">Services</a>
-      <a href="../../products.html">Products</a>
-      <a href="../../company.html">Company</a>
-      <a href="../../contact.html">Contact</a>
-    </div>
-  </nav>
-</header>
-
-<section class="page-hero">
-  <div class="en">Attention Detox</div>
-  <h1>アテンションデトックス</h1>
-</section>
-
-<section class="block">
-  <article class="article">
-
-    <div style="text-align:center; margin: 0 auto 32px; max-width: 600px;">
-      <img src="../../assets/icons/attention-detox.png" alt="アテンションデトックス" style="width:200px; height:200px; border-radius:36px; border:1px solid var(--gray-200); display:block; margin:0 auto;">
-      <p style="margin-top:16px; font-size:18px; color: var(--gray-300);">
-        スマホを「禁止」するアプリじゃない。自分の時間を取り戻すための相棒。
-      </p>
-    </div>
-
-    <h2>アプリについて</h2>
-    <p>アテンションデトックスは、スマホを禁止したり責めたりするアプリではありません。アプリごとの使用時間を見える化して、いいタイミングでそっと声をかけて、最後にどうするかは自分で決める。若い世代のための「自分で選ぶ力」を育てる、スクリーンタイム管理アプリです。基本機能は無料・広告なし・データは端末の中だけ・トラッキングもしません。</p>
-
-    <h2>主な機能</h2>
-    <ul>
-      <li>アプリごとの使用時間をアイコン付きで一覧表示</li>
-      <li>スマホ全体とアプリごとの「1日の枠」設定</li>
-      <li>枠が近づいたら声かけ、超えたら「もうやめとく？あと5分？」の自己交渉</li>
-      <li>デトックススコア（0-100）で今日の状態がひと目でわかる</li>
-      <li>フォーカスモード（集中タイマー）</li>
-      <li>柔軟ストリーク：1日サボっても月1枚のチケットが自動でカバー</li>
-      <li>取り戻した時間を「映画1本ぶん」のような実感ある単位で表示</li>
-      <li>ひと呼吸：SNSを開く前に深呼吸をひとつ</li>
-      <li>フレンドチャレンジ：友だちと「枠内生活」をゆるく競う（参加は無料）</li>
-    </ul>
-
-    <h2>大事にしていること</h2>
-    <ul>
-      <li>基本機能は無料。広告なし。データの販売なし</li>
-      <li>使用データは端末の中だけ。トラッキングしない</li>
-      <li>責めない、説教しない。失敗しても明日がある</li>
-    </ul>
-
-    <h2 id="student">学生・勉強中の方への応援プラン（STUDENT50）</h2>
+<header class="wrap top"><a class="brand" href="#"><img src="../../assets/icons/attention-detox.png" alt="" width="32" height="32">アテンションデトックス</a><nav><a href="#features">できること</a><a href="#price">料金</a><a href="#support">サポート</a></nav></header>
+<main>
+<section class="wrap hero"><h1><span class="nb">スマホを、</span><span class="nb">禁止しない。</span><br><span class="nb">どうするかは、</span><span class="nb">自分で決める。</span></h1><p>使った時間を見せて、いいタイミングで声をかける。それだけのスクリーンタイム管理アプリです。</p><div class="stores"><a class="btn" href="https://apps.apple.com/jp/app/id6779424611">App Store でダウンロード</a></div><div class="shot"><img src="img/home.jpg" width="900" height="1357" alt="ホーム画面。デトックススコア48の下に「こういう日もある。夜に巻き返せるよ」と出ている"></div></section>
+<section class="kind"><div class="wrap"><h2><span class="nb">48点の日に、</span><span class="nb">「こういう日もある」。</span></h2><p>スコアが低くても、責めたり説教したりしません。1日休んでも、月に1枚のチケットが連続記録を自動でつなぎます。</p></div></section>
+<section class="wrap steps" id="features"><div class="row"><div><h2>まず、見える。</h2><p>アプリごとの使用時間を、色分けしたグラフで見られます。減らせた時間は「映画1本ぶん」のように、実感できる単位で表示します。</p></div><img src="img/report.jpg" width="900" height="1077" alt="7日間の使用時間と、1日平均の推移のグラフ" loading="lazy"></div>
+<div class="solo"><h2><span class="nb">「もうやめとく？</span><span class="nb">あと5分？」</span></h2><p>スマホ全体と、アプリごとに1日の枠を決めます。枠が近づくと声をかけ、超えたら続けるかどうかを自分に聞きます。SNSを開く前に、深呼吸をひとつはさむこともできます。</p></div>
+<div class="row"><div><h2><span class="nb">先に、集中する時間を</span><span class="nb">おさえる。</span></h2><p>15分から選べる集中タイマーがあります。友だちと枠内の生活をゆるく競うフレンドチャレンジは、参加するだけなら無料です。</p></div><img src="img/focus.jpg" width="900" height="402" alt="集中する時間を15分・25分・45分・60分から選ぶ画面" loading="lazy"></div></section>
+<section class="data"><div class="wrap"><h2>データの扱い</h2><p>使った時間の記録は、端末の中に保存します。フレンドチャレンジに参加したときだけ、ニックネーム・枠内だったか・1日の合計分数をサーバーに送ります。どのアプリを使ったかは送りません。広告もトラッキングもなく、データの販売もしません。</p></div></section>
+<section class="price" id="price"><div class="wrap"><h2>料金</h2><div><p class="amt">無料（App内課金あり）</p><p>Pro: 月¥400・年¥2,800（7日間無料トライアル）・買い切り¥4,500</p><div class="stores"><a class="btn" href="https://apps.apple.com/jp/app/id6779424611">App Store でダウンロード</a></div></div></div></section>
+<section class="student" id="student"><div class="wrap"><h2>学生・勉強中の方への応援プラン（STUDENT50）</h2><div>
     <p>勉強中・受験期・資格勉強中の方を応援したくて、Pro 年額プランの<strong>初年度を 50% オフ</strong>でご利用いただけます。学生証の確認は行いません。勉強や集中を大切にしたいすべての方にお使いいただけます。</p>
     <ul>
       <li>初年度: <strong>¥1,400</strong>（通常 ¥2,800/年 の 50% オフ）</li>
@@ -91,75 +61,16 @@
       <li>解約: いつでも「設定」アプリ →（自分の名前）→「サブスクリプション」から</li>
       <li>適用コード: <strong>STUDENT50</strong></li>
     </ul>
-    <p style="text-align:center; margin: 28px 0;">
-      <a class="cta-link" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6779424611&amp;code=STUDENT50" target="_blank" rel="noopener" style="font-size:18px; font-weight:600;">コード STUDENT50 を適用する →</a>
+    <p>
+      <a class="code" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6779424611&amp;code=STUDENT50" target="_blank" rel="noopener">コード STUDENT50 を適用する →</a>
     </p>
-    <p style="color: var(--gray-400); font-size:13px; line-height:1.9;">
+    <p>
       ※ 割引は初年度のみ適用され、2 年目以降は通常価格 ¥2,800/年 での自動更新となります。解約はいつでも上記の手順で可能です。本オファーは予告なく変更・終了する場合があります。
     </p>
 
-    <h2>ダウンロード</h2>
-    <p style="text-align:center; margin: 32px 0;">
-      <a class="cta-link" href="https://apps.apple.com/jp/app/id6779424611" target="_blank" rel="noopener" style="font-size:18px; font-weight:600;">App Store でダウンロード →</a>
-    </p>
-    <p style="text-align:center; color: var(--gray-400); font-size:14px;">
-      価格: 無料（App内課金あり）／ Pro: 月¥400・年¥2,800（7日間無料トライアル）・買い切り¥4,500
-    </p>
-
-    <h2 id="support">サポート</h2>
-    <p>アテンションデトックスのご利用中にお困りのことがありましたら、以下の窓口までお問い合わせください。</p>
-    <ul>
-      <li><strong>メール</strong>: <a href="mailto:support@upthemoon.co.jp?subject=%E3%80%90%E3%82%A2%E3%83%86%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%88%E3%83%83%E3%82%AF%E3%82%B9%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" style="color:var(--gold);">support@upthemoon.co.jp</a></li>
-      <li><strong>お問い合わせフォーム</strong>: <a href="../../contact.html" style="color:var(--gold);">フォームはこちら</a></li>
-    </ul>
-
-    <h2>関連情報</h2>
-    <ul>
-      <li><a href="../../privacy/attention-detox/" style="color:var(--gold);">プライバシーポリシー</a></li>
-      <li><a href="https://apps.apple.com/jp/app/id6779424611" target="_blank" rel="noopener" style="color:var(--gold);">App Store ページ</a></li>
-      <li><a href="../../tokushoho.html" style="color:var(--gold);">特定商取引法に基づく表記</a></li>
-      <li><a href="../../products.html" style="color:var(--gold);">Up the Moon の他のプロダクト</a></li>
-    </ul>
-
-    <hr>
-    <p style="text-align: right; color: var(--gray-400); font-size: 13px;">
-      Up the Moon合同会社<br>
-      最終更新: 2026年6月16日
-    </p>
-  </article>
-</section>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <img src="../../assets/logo_light_128.png" alt="Up the Moon">
-      <div class="name">Up the Moon LLC</div>
-      <small>Up the Moon合同会社<br>愛知県愛知郡東郷町</small>
-    </div>
-    <div class="footer-links">
-      <div>
-        <h5>Site</h5>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="../../about.html">About</a></li>
-          <li><a href="../../products.html">Products</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Legal</h5>
-        <ul>
-          <li><a href="../../privacy.html">プライバシーポリシー (法人)</a></li>
-          <li><a href="../../privacy/attention-detox/">アテンションデトックス プライバシーポリシー</a></li>
-          <li><a href="../../tokushoho.html">特定商取引法表記</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <small>© Up the Moon LLC</small>
-  </div>
-</footer>
-
-<script src="../../assets/main.js" defer></script>
+    </div></div></section>
+<section class="help" id="support"><div class="wrap"><h2>サポート</h2><div><p>お困りのことがありましたら、<a href="mailto:support@upthemoon.co.jp?subject=%E3%80%90%E3%82%A2%E3%83%86%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%88%E3%83%83%E3%82%AF%E3%82%B9%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">support@upthemoon.co.jp</a> か<a href="../../contact.html">お問い合わせフォーム</a>へどうぞ。</p></div></div></section>
+</main>
+<footer><div class="wrap"><a href="/">Up the Moon</a><a href="../../privacy/attention-detox/">プライバシーポリシー</a><a href="../../tokushoho.html">特定商取引法に基づく表記</a><a href="../../products.html">他のプロダクト</a><span>© Up the Moon LLC</span></div></footer>
 </body>
 </html>
