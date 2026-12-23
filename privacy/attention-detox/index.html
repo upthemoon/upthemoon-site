@@ -46,7 +46,7 @@
 <section class="block">
   <article class="article">
     <p>Up the Moon合同会社（以下「当社」）は、iOS アプリ「アテンションデトックス（Attention Detox）」（以下「本アプリ」）におけるお客様の情報の取り扱いについて、以下の方針を定めます。本アプリは <strong>ユーザーの注意力と時間を守るためのデジタルデトックスアプリ</strong>であり、広告は表示せず、トラッキングは行わず、データの販売は一切行いません。</p>
-    <p class="updated" style="color:var(--gray-400);font-size:13px;">最終更新日: 2026年12月20日</p>
+    <p class="updated" style="color:var(--gray-400);font-size:13px;">最終更新日: 2026年12月24日</p>
 
     <h2>第1条（基本方針）</h2>
     <ul>
@@ -62,7 +62,7 @@
     <h2>第3条（通信が発生する場合）</h2>
     <ul>
       <li><strong>アプリアイコンの取得:</strong> 一覧に表示する公式アプリアイコンを、Apple の公開 API（iTunes Search API）から取得します。送信されるのはアプリの識別子のみで、お客様の使用データや個人情報は含まれません。取得後は端末内にキャッシュされます。</li>
-      <li><strong>フレンドチャレンジ（任意機能）:</strong> 参加を選んだ場合のみ、ニックネーム・その日に枠内で過ごせたかどうか・1日の合計分数が、チャレンジの参加者と共有するためにサーバー（Supabase、東京リージョン）に保存されます。<strong>どのアプリを何分使ったかの内訳は送信されません。</strong>チャレンジから抜けると、お客様の記録はボードから削除されます。本名・メールアドレス・電話番号などの登録は不要です。</li>
+      <li><strong>フレンドチャレンジ（任意機能）:</strong> チャレンジへの参加を選んだ場合のみ、ニックネーム、参加者を区別するための番号、チャレンジの題名・開始日・期間、日付ごとの達成の有無が、サーバー（Supabase、東京リージョン）に保存され、チャレンジのコードを知っている人に表示されます。1日の合計分数もサーバーへ送信されますが、チャレンジの記録には保存せず、ほかの参加者にも表示しません。チャレンジから抜ける操作がサーバーで完了すると、ニックネームと達成の記録は削除されます。通信に失敗した場合は、サーバーに残ることがあります。削除についてのご相談は、お問い合わせ先にご連絡ください。<strong>どのアプリを何分使ったかの内訳は送信されません。</strong>本名・メールアドレス・電話番号などの登録は不要です。</li>
       <li><strong>購入:</strong> Pro 等の購入は Apple の App Store 経由で処理されます。本アプリが支払い情報を受け取ることはありません。</li>
     </ul>
 
@@ -76,7 +76,7 @@
     <p>本アプリは個人を特定する情報の登録を必要とせず、未成年の方にも安心してご利用いただけるよう設計しています。フレンドチャレンジのニックネームには本名を使わないことをおすすめします。</p>
 
     <h2>第7条（お客様の権利）</h2>
-    <p>フレンドチャレンジでサーバーに保存された情報について、お客様は開示・訂正・削除を求めることができます。チャレンジから離脱すると当該記録はボードから削除されます。その他のご請求は下記お問い合わせ先までご連絡ください。EU 等にお住まいの方は、GDPR に基づく権利（アクセス・訂正・削除・データポータビリティ・処理制限・異議）を行使いただけます。データ管理者は下記「事業者情報」に記載の当社です。</p>
+    <p>フレンドチャレンジでサーバーに保存された情報について、お客様は開示・訂正・削除を求めることができます。チャレンジから抜ける操作がサーバーで完了すると、当該記録は削除されます。通信に失敗した場合は、サーバーに残ることがあります（第3条参照）。その他のご請求は下記お問い合わせ先までご連絡ください。EU 等にお住まいの方は、GDPR に基づく権利（アクセス・訂正・削除・データポータビリティ・処理制限・異議）を行使いただけます。データ管理者は下記「事業者情報」に記載の当社です。</p>
 
     <h2>第8条（事業者情報・お問い合わせ）</h2>
     <table class="info-table">
@@ -93,7 +93,7 @@
 
     <h1 style="margin-bottom:24px;">Attention Detox — Privacy Policy</h1>
     <p>Up the Moon LLC (the "Company") sets out the following policy regarding the handling of your information in the iOS app "Attention Detox" (the "App"). The App is a digital detox app built to protect your attention and your time. We show no ads, do no tracking, and never sell data.</p>
-    <p class="updated" style="color:var(--gray-400);font-size:13px;">Last updated: December 20, 2026</p>
+    <p class="updated" style="color:var(--gray-400);font-size:13px;">Last updated: December 24, 2026</p>
 
     <h2>1. Our principles</h2>
     <ul>
@@ -109,7 +109,7 @@
     <h2>3. When the app connects to the internet</h2>
     <ul>
       <li><strong>App icons:</strong> Official app icons shown in lists are fetched from Apple's public iTunes Search API. Only app identifiers are sent — never your usage data or personal information. Icons are cached on your device.</li>
-      <li><strong>Friend Challenge (optional):</strong> Only if you choose to join, your nickname, whether you stayed within your daily limit, and your total daily minutes are stored on our server (Supabase, Tokyo region) so they can be shared with your challenge group. <strong>The breakdown of which apps you used is never sent.</strong> Leaving a challenge removes your results from the board. No real name, email or phone number is required.</li>
+      <li><strong>Friend Challenge (optional):</strong> Only if you choose to join, your nickname, an ID that distinguishes participants, the title, start date and period of the challenge, and whether you stayed within your limit on each date are stored on our server (Supabase, Tokyo region) and shown to people who know the challenge code. Your total daily minutes are also sent to the server, but they are not saved in the challenge records or shown to other participants. When your request to leave a challenge is completed on our server, your nickname and results are deleted. They may remain on the server if the request fails. Please contact us with any questions about deletion. <strong>The breakdown of which apps you used is never sent.</strong> No real name, email or phone number is required.</li>
       <li><strong>Purchases:</strong> Pro purchases are processed by Apple's App Store. We never receive your payment details.</li>
     </ul>
 
@@ -123,7 +123,7 @@
     <p>The App requires no personally identifying registration and is designed to be safe for younger users. We recommend not using your real name as a challenge nickname.</p>
 
     <h2>7. Your rights</h2>
-    <p>For information stored on the server through Friend Challenge, you may request access, correction or deletion. Leaving a challenge removes those records from the board. If you are in the EU or other applicable regions, you may exercise your rights under the GDPR (access, rectification, erasure, portability, restriction, objection). The data controller is the Company identified below.</p>
+    <p>For information stored on the server through Friend Challenge, you may request access, correction or deletion. When your request to leave a challenge is completed on our server, those records are deleted. They may remain on the server if the request fails (see Section 3). If you are in the EU or other applicable regions, you may exercise your rights under the GDPR (access, rectification, erasure, portability, restriction, objection). The data controller is the Company identified below.</p>
 
     <h2>8. Controller &amp; contact</h2>
     <table class="info-table">
