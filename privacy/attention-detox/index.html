@@ -62,13 +62,13 @@
     <h2>第3条（通信が発生する場合）</h2>
     <ul>
       <li><strong>アプリアイコンの取得:</strong> 一覧に表示する公式アプリアイコンを、Apple の公開 API（iTunes Search API）から取得します。送信されるのはアプリの識別子のみで、お客様の使用データや個人情報は含まれません。取得後は端末内にキャッシュされます。</li>
-      <li><strong>フレンドチャレンジ（任意機能）:</strong> チャレンジへの参加を選んだ場合のみ、ニックネーム、参加者を区別するための番号、チャレンジの題名・開始日・期間、日付ごとの達成の有無が、サーバー（Supabase、東京リージョン）に保存され、チャレンジのコードを知っている人に表示されます。1日の合計分数もサーバーへ送信されますが、チャレンジの記録には保存せず、ほかの参加者にも表示しません。チャレンジから抜ける操作がサーバーで完了すると、ニックネームと達成の記録は削除されます。通信に失敗した場合は、サーバーに残ることがあります。削除についてのご相談は、お問い合わせ先にご連絡ください。<strong>どのアプリを何分使ったかの内訳は送信されません。</strong>本名・メールアドレス・電話番号などの登録は不要です。</li>
+      <li><strong>フレンドチャレンジ（任意機能）:</strong> チャレンジへの参加を選んだ場合のみ、ニックネーム、参加者を区別するための番号、チャレンジの題名・開始日・期間、日付ごとの達成の有無が、サーバー（Supabase、東京リージョン）に保存され、チャレンジのコードを知っている人に表示されます。旧版 1.0.2 では、1日の合計分数もサーバーへ送信されますが、チャレンジの記録には保存せず、ほかの参加者にも表示しません。チャレンジから抜ける操作がサーバーで完了すると、ニックネームと達成の記録は削除されます。通信に失敗した場合は、サーバーに残ることがあります。削除についてのご相談は、お問い合わせ先にご連絡ください。<strong>どのアプリを何分使ったかの内訳は送信されません。</strong>本名・メールアドレス・電話番号などの登録は不要です。</li>
       <li><strong>接続の記録:</strong> フレンドチャレンジで通信すると、サーバーに接続の記録（IP アドレス、日時、通信の結果、アプリや端末の種類、IP アドレスから推定した国・地域・市など）が残ります。不具合の調査と安全の確保のためだけに使い、保存期間は 7 日間です。広告や追跡には使いません。</li>
       <li><strong>購入:</strong> Pro 等の購入は Apple の App Store 経由で処理されます。本アプリが支払い情報を受け取ることはありません。</li>
     </ul>
 
     <h2>第4条（収集しないもの）</h2>
-    <p>端末の位置情報（GPS など）・連絡先・写真・広告識別子（IDFA）・行動トラッキング情報は収集しません。アナリティクス SDK も組み込んでいません。</p>
+    <p>端末の位置情報の機能（GPS など）から得る位置・連絡先・写真・広告識別子（IDFA）・行動トラッキング情報は収集しません。アナリティクス SDK も組み込んでいません。</p>
 
     <h2>第5条（通知）</h2>
     <p>通知はお客様が許可した場合のみ、端末内の判定に基づいてローカルに送信されます（プッシュ通知サーバーはありません）。</p>
@@ -77,7 +77,7 @@
     <p>本アプリは個人を特定する情報の登録を必要とせず、未成年の方にも安心してご利用いただけるよう設計しています。フレンドチャレンジのニックネームには本名を使わないことをおすすめします。</p>
 
     <h2>第7条（お客様の権利）</h2>
-    <p>フレンドチャレンジでサーバーに保存された情報について、お客様は開示・訂正・削除を求めることができます。チャレンジから抜ける操作がサーバーで完了すると、当該記録は削除されます。通信に失敗した場合は、サーバーに残ることがあります（第3条参照）。その他のご請求は下記お問い合わせ先までご連絡ください。EU 等にお住まいの方は、GDPR に基づく権利（アクセス・訂正・削除・データポータビリティ・処理制限・異議）を行使いただけます。データ管理者は下記「事業者情報」に記載の当社です。</p>
+    <p>フレンドチャレンジでサーバーに保存された情報について、お客様は開示・訂正・削除を求めることができます。チャレンジから抜ける操作がサーバーで完了すると、チャレンジのニックネームと達成の記録は削除されます。通信に失敗した場合は、サーバーに残ることがあります（第3条参照）。接続の記録は、抜ける操作では消えず、第3条の保存期間で管理します。その他のご請求は下記お問い合わせ先までご連絡ください。EU 等にお住まいの方は、GDPR に基づく権利（アクセス・訂正・削除・データポータビリティ・処理制限・異議）を行使いただけます。データ管理者は下記「事業者情報」に記載の当社です。</p>
 
     <h2>第8条（事業者情報・お問い合わせ）</h2>
     <table class="info-table">
@@ -110,13 +110,13 @@
     <h2>3. When the app connects to the internet</h2>
     <ul>
       <li><strong>App icons:</strong> Official app icons shown in lists are fetched from Apple's public iTunes Search API. Only app identifiers are sent — never your usage data or personal information. Icons are cached on your device.</li>
-      <li><strong>Friend Challenge (optional):</strong> Only if you choose to join, your nickname, an ID that distinguishes participants, the title, start date and period of the challenge, and whether you stayed within your limit on each date are stored on our server (Supabase, Tokyo region) and shown to people who know the challenge code. Your total daily minutes are also sent to the server, but they are not saved in the challenge records or shown to other participants. When your request to leave a challenge is completed on our server, your nickname and results are deleted. They may remain on the server if the request fails. Please contact us with any questions about deletion. <strong>The breakdown of which apps you used is never sent.</strong> No real name, email or phone number is required.</li>
+      <li><strong>Friend Challenge (optional):</strong> Only if you choose to join, your nickname, an ID that distinguishes participants, the title, start date and period of the challenge, and whether you stayed within your limit on each date are stored on our server (Supabase, Tokyo region) and shown to people who know the challenge code. In the older version 1.0.2, your total daily minutes are also sent to the server, but they are not saved in the challenge records or shown to other participants. When your request to leave a challenge is completed on our server, your nickname and results are deleted. They may remain on the server if the request fails. Please contact us with any questions about deletion. <strong>The breakdown of which apps you used is never sent.</strong> No real name, email or phone number is required.</li>
       <li><strong>Connection logs:</strong> When you use Friend Challenge, our server keeps a connection log: IP address, date and time, the result of the request, the type of app and device, and the country, region and city estimated from the IP address. We use it only to investigate problems and keep the service secure. It is kept for 7 days and is never used for ads or tracking.</li>
       <li><strong>Purchases:</strong> Pro purchases are processed by Apple's App Store. We never receive your payment details.</li>
     </ul>
 
     <h2>4. What we don't collect</h2>
-    <p>No device location (such as GPS), contacts, photos, advertising identifiers (IDFA) or behavioral tracking. No analytics SDKs are embedded.</p>
+    <p>No location from the location services on your device (such as GPS), contacts, photos, advertising identifiers (IDFA) or behavioral tracking. No analytics SDKs are embedded.</p>
 
     <h2>5. Notifications</h2>
     <p>Notifications are local only, sent by your device based on your settings — there is no push server.</p>
@@ -125,7 +125,7 @@
     <p>The App requires no personally identifying registration and is designed to be safe for younger users. We recommend not using your real name as a challenge nickname.</p>
 
     <h2>7. Your rights</h2>
-    <p>For information stored on the server through Friend Challenge, you may request access, correction or deletion. When your request to leave a challenge is completed on our server, those records are deleted. They may remain on the server if the request fails (see Section 3). If you are in the EU or other applicable regions, you may exercise your rights under the GDPR (access, rectification, erasure, portability, restriction, objection). The data controller is the Company identified below.</p>
+    <p>For information stored on the server through Friend Challenge, you may request access, correction or deletion. When your request to leave a challenge is completed on our server, your challenge nickname and results are deleted. They may remain on the server if the request fails (see Section 3). Connection logs are not removed when you leave a challenge; they are kept for the period stated in Section 3. If you are in the EU or other applicable regions, you may exercise your rights under the GDPR (access, rectification, erasure, portability, restriction, objection). The data controller is the Company identified below.</p>
 
     <h2>8. Controller &amp; contact</h2>
     <table class="info-table">
