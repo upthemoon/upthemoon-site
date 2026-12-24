@@ -19,6 +19,10 @@
     body, a, button, [role="button"], input, textarea, select, label { cursor: auto; }
     a, button, [role="button"], .nav-toggle { cursor: pointer; }
   }
+  .policy table { border-collapse: collapse; width: 100%; margin: 0 0 24px; font-size: 14px; }
+  .policy th, .policy td { border: 1px solid rgba(128,128,128,.35); padding: 10px 12px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .policy .meta { color: var(--gray-400); font-size: 13px; }
+  .policy a { color: var(--gold); }
 </style>
 
 </head>
@@ -44,88 +48,208 @@
 </section>
 
 <section class="block">
-  <article class="article">
-    <p>Up the Moon合同会社（以下「当社」）は、iOS アプリ「Quilltsuki / クイルツキ」（以下「本アプリ」）におけるお客様の情報を、以下の方針に基づき適切に取り扱います。</p>
+  <article class="article policy">
+    <p style="text-align:right;font-size:14px;"><a href="#ja" style="color:var(--gold);">日本語</a> / <a href="#en" style="color:var(--gold);">English</a></p>
+<div id="ja">
+<p class="meta">最終更新日: 2026年12月24日 / 発効日: 2026年12月24日 (v2.2 対応)</p>
 
-    <h2>第1条（収集する情報）</h2>
-    <p>本アプリは以下の情報を取り扱います。</p>
-    <ul>
-      <li><strong>日記コンテンツ</strong>（写真・一行テキスト）— 端末に保存するとともに、<strong>当社が管理する Supabase（AWS 東京リージョン）へ同期・保存されます</strong>。機種変更時の引き継ぎと、後述の「対面した友達へのカレンダー共有」のために使用します。</li>
-      <li><strong>匿名アカウント識別子</strong>（UUID）— 端末を識別してご自身のデータを紐づけるために、サインイン不要の匿名アカウントを自動発行します。</li>
-      <li><strong>フレンド情報</strong>（フレンドコード・友達関係・すれ違い記録）— 友達カレンダー機能を利用した場合のみ。</li>
-      <li><strong>課金状態</strong>（Pro プラン加入有無）— RevenueCat 経由で管理。</li>
-      <li><strong>お問い合わせ内容</strong>（任意のメールアドレス・本文）— アプリ内お問い合わせフォーム使用時のみ。</li>
-    </ul>
-    <p>本アプリは <strong>ユーザーの氏名・住所・電話番号などの個人識別情報は取得しません</strong>。メールアドレスでのサインインも不要で、匿名アカウントのみで動作します。</p>
+<p>本プライバシーポリシー（以下「本ポリシー」）は、Up the Moon 合同会社（以下「当方」）が提供するモバイルアプリケーション「Quilltsuki」（以下「本アプリ」）における、利用者（以下「ユーザー」）の個人情報の取扱いについて定めるものです。v2.0 で「友達カレンダー」「クラウドバックアップ」機能が追加されたため、対応箇所を改訂しています。iOS 版 v2.2.0 で追加した更新の確認について記載し、v2.0.3 で終了した広告の説明を改めました。</p>
 
-    <h2>第2条（写真・EXIF メタデータの取り扱い）</h2>
-    <p>本アプリは、写真をクラウドへ保存する前に <strong>画像を再エンコードし、EXIF メタデータ（GPS 位置情報・撮影機種等）を除去</strong>します。撮影場所が他者に漏れる事故を防ぐためです。再エンコードに失敗した場合は、メタデータを含んだ画像を送信しないよう保存自体を中止します。</p>
-    <p>写真は端末に保存されるとともに、<strong>当社が管理する Supabase のストレージへ暗号化通信で送信・保存されます</strong>。保存された写真は、原則としてご自身のアカウントからのみ閲覧できます（アクセス制御をサーバー側で強制しています）。例外として、友達カレンダー機能で <strong>Bluetooth により実際に対面した友達に限り、対面から 24 時間のあいだ</strong>、その日記と写真を閲覧できます。Share Card（共有カード）機能でユーザーが任意で外部 SNS 等にシェアした場合は、当該プラットフォームへ送信されます。</p>
-    <p>アプリ内の「すべての記録を消去」を実行すると、端末内のデータに加えて<strong>クラウド上の日記本文・写真も削除</strong>されます。</p>
+<h2>1. 基本方針</h2>
+<p>本アプリは、ユーザーの写真と一行日記を <strong>端末ローカル + 当方が運営するクラウド (Supabase)</strong> に保存します。クラウドへの送信は、ユーザーが本アプリで日記を保存した時点で自動的に行われ、端末の写真のファイルが読めなくなったときの取り直しと、友達カレンダー機能に使います。別の端末へ日記を移す機能は、現在ありません。現在のバージョンでは、広告ネットワークや分析事業者と共有しません。</p>
 
-    <h2>第3条（利用目的）</h2>
-    <ul>
-      <li>本アプリの機能提供（写真と日記の記録・閲覧）</li>
-      <li>不具合対応・カスタマーサポート</li>
-      <li>課金状態の管理（Pro プラン課金・解約）</li>
-      <li>法令に基づく対応</li>
-    </ul>
+<h2>2. 取得する情報</h2>
+<table>
+  <thead><tr><th>情報の種類</th><th>取得目的</th><th>保存場所</th></tr></thead>
+  <tbody>
+    <tr><td>写真（フォトライブラリから選択した画像）</td><td>本アプリの中核機能（写真と一行日記の記録 / 同じ端末での写真の取り直し / 友達カレンダー閲覧）</td><td>端末ローカル + Supabase Storage（東京リージョン）</td></tr>
+    <tr><td>テキスト（一行日記の本文・記録時刻）</td><td>同上</td><td>端末ローカル + Supabase Database（東京リージョン）</td></tr>
+    <tr><td>匿名アカウント識別子（自動生成 UUID）</td><td>クラウド保存データと利用者を紐付けるため。本アプリの登録で氏名・メールアドレス等は求めません。</td><td>Supabase Auth</td></tr>
+    <tr><td>友達コード（8 桁ランダム英数字）</td><td>友達追加機能。ご自身のコードは、手動入力または QR コードで相手に伝えたときに使われます。</td><td>Supabase Database</td></tr>
+    <tr><td>対面検知の識別子を作るためのアカウントごとの情報</td><td>15 分ごとに変わる識別子を作り、友達かどうかを照合するため</td><td>Supabase Database</td></tr>
+    <tr><td>友達に関する記録（友達の登録と付けた名前・友達申請・入力した友達コードの検索の記録）</td><td>友達追加機能と、友達コードの総当たりの防止</td><td>Supabase Database</td></tr>
+    <tr><td>Bluetooth の一時的な識別子（15 分ごとに変わる匿名の識別子）、検知した時間の区分、電波の強さ</td><td>友達との対面検知。詳しくは 3 章をご覧ください。</td><td>照合のためサーバーへ送ります。サーバーに保存するのは、友達と確認できたときの相手・時刻・電波の強さだけです。</td></tr>
+    <tr><td>対面検知の動作の記録（検知した時刻、識別子の一部、電波の強さ、動作の状況）。友達でない方の識別子の一部を含むことがあります。</td><td>対面検知が正しく動いているかの確認</td><td>端末ローカルのみ（最新の 50 件）。この記録を当方へ送ることはありません。</td></tr>
+    <tr><td>通報の記録（通報した方と相手の匿名アカウント識別子、対象の種類と日付、日時）</td><td>不適切な内容への対応（通報した場合のみ）</td><td>Supabase Database</td></tr>
+    <tr><td>課金の状態（Quilltsuki Pro の加入の有無、匿名アカウント識別子、購入の記録）</td><td>有料機能の提供と購入の復元</td><td>RevenueCat</td></tr>
+    <tr><td>利用資格（特典の有無とプランの状態）</td><td>有料機能と特典の提供</td><td>Supabase Database</td></tr>
+    <tr><td>お問い合わせの内容（メールアドレス、本文など、ご自身が送った情報）</td><td>お問い合わせへの対応（お問い合わせがあった場合のみ）</td><td>当方のメール</td></tr>
+  </tbody>
+</table>
+<p>クラウドに送る前に写真を再エンコードし、EXIF（撮影位置等）を除去します。処理に失敗した場合、その写真のクラウドへの送信を中止します。</p>
 
-    <h2>第4条（第三者への提供）</h2>
-    <p>当社は、お客様の事前同意を得ずに個人情報を第三者に提供しません。ただし、以下の場合は除きます。</p>
-    <ul>
-      <li>法令に基づく場合</li>
-      <li>人の生命・身体・財産の保護のために必要な場合</li>
-      <li>業務委託先に必要な範囲で提供する場合（下記「外部サービス」参照）</li>
-    </ul>
+<h2>3. 友達カレンダー機能と Bluetooth について</h2>
+<p>v2.0 で追加された友達カレンダー機能は、Bluetooth Low Energy で「相手が物理的に近くにいたこと」を検知し、最後に対面を検知してから <strong>24 時間のあいだ</strong>、互いのカレンダーを読み込める仕組みです。見られる日記には、対面した日のものだけでなく、過去の日記も含まれます。</p>
+<ul>
+  <li><strong>Bluetooth で周囲に発信する内容</strong>: 15 分ごとに変わる匿名の識別子と、Quilltsuki の信号であることを示す固定の番号です。写真・日記・友達コードは発信しません。</li>
+  <li><strong>サーバーに送る内容</strong>: 周囲で受信した識別子、時間の区分、電波の強さを、ご自身の匿名アカウントでの通信として送り、登録済みの友達かどうかを照合します。</li>
+  <li><strong>友達でない人の識別子</strong>は、照合のあとサーバーのデータベースに記録しません。端末の中の動作の記録には、識別子の一部が残ることがあります（2 章）。</li>
+  <li><strong>友達と確認できたときに保存する情報</strong>: 相手の匿名アカウント識別子、対面の時刻、電波の強さです。座標・端末名・MAC アドレスは保存しません。</li>
+  <li><strong>対面の検知に位置情報は使いません</strong>。本アプリは端末の位置情報を取得しません。</li>
+  <li><strong>最後の対面から 24 時間を過ぎるか、友達の解除が完了すると、新しくカレンダーを読み込むことはできなくなります</strong>。サーバー側で制限します。すでに読み込んだ日記や写真は、一時的なデータとしてその後もしばらく表示されることがあります。写真を表示するために発行した一時的なアドレスは、発行から最長 1 時間有効なので、その間は写真を開けることがあります。画面を撮影するなどして友達が自分で保存した内容は、当方では削除できません。</li>
+  <li><strong>無効化方法</strong>: iOS 設定 → Quilltsuki → Bluetooth を OFF にすると対面検知は完全停止します。日記の記録・自分のカレンダー閲覧・課金管理など他の機能は引き続き利用できます。</li>
+</ul>
 
-    <h2>第5条（外部サービスの利用）</h2>
-    <p>本アプリは以下の外部サービスを利用しています。各サービスのプライバシーポリシーも併せてご確認ください。</p>
-    <ul>
-      <li><strong>Supabase</strong>（データベース・ストレージ／AWS 東京リージョン）— 日記本文・写真・匿名アカウント識別子・フレンド情報を保存。<a href="https://supabase.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);">Supabase Privacy Policy</a></li>
-      <li><strong>RevenueCat, Inc.</strong>（課金管理）— Apple App Store のレシート情報を経由して管理。<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener" style="color:var(--gold);">RevenueCat Privacy Policy</a></li>
-      <li><strong>Apple Inc.</strong>（App Store 配信・課金）— アプリの配信およびアプリ内課金は Apple のシステムを使用します。<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener" style="color:var(--gold);">Apple Privacy Policy</a></li>
-      <li><strong>Apple Inc.</strong>（App Store の公開情報）— iOS 版 v2.2.0 からは、新しいバージョンが出ているかを確かめるため、App Store の公開情報を 24 時間に 1 回まで取得します。送るのは Quilltsuki のアプリ番号だけで、写真・日記・匿名アカウント識別子は送りません。IP アドレスなどの接続情報は Apple に伝わります。</li>
-    </ul>
-    <p>本アプリは <strong>広告を配信しておらず、広告目的のトラッキングも行いません</strong>。第三者の広告ネットワークにデータを提供することはありません。</p>
+<h2>4. 第三者への提供</h2>
+<p>当方は個人情報を販売したり、広告目的で第三者に提供したりしません。友達カレンダーでは第3章に記載する条件で友達と日記・写真を共有します。共有カードを作って利用者が外部サービスを選んだ場合は、選んだ共有先へ画像が渡ります。</p>
+<p>このほか、法令に基づく場合や、人の生命・身体・財産の保護のために必要でご本人の同意を得ることが難しい場合など、法令で認められる場合に情報を提供することがあります。</p>
+<p>運営に必要な範囲で以下のサービスを利用します。</p>
+<ul>
+  <li><strong>Supabase（データベース / Storage / Auth）</strong>: 日記データと友達情報の保管。東京リージョンで運用。<a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase のプライバシーポリシー</a></li>
+  <li><strong>RevenueCat</strong>: アプリ内課金 (Quilltsuki Pro) の管理。Apple ID やクレジットカード情報は受領しません（Apple が処理します）。<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat のプライバシーポリシー</a></li>
+  <li><strong>Apple（App Store）</strong>: 本アプリの配信と、アプリ内課金の処理。</li>
+  <li><strong>Apple（App Store の公開情報）</strong>: iOS 版 v2.2.0 からは、新しいバージョンが出ているかを確かめるため、App Store の公開情報を通常 24 時間に 1 回まで取得します。本アプリが問い合わせに付けるのは Quilltsuki のアプリ番号だけで、写真・日記・匿名アカウント識別子は送りません。通信の性質上、IP アドレスなどの接続情報は Apple に伝わります。<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple のプライバシーポリシー</a></li>
+</ul>
+<p>広告について: 本アプリは v2.0.3 で広告を終了しました。現在のバージョンに広告はなく、広告 ID（IDFA）も利用しません。v2.0.3 より前の一部の iOS 版では、無料でお使いの場合に Google AdMob のバナー広告が表示されることがあります。広告 ID は、利用を許可した場合に限って使われます。</p>
 
-    <h2>第6条（友達カレンダー機能について）</h2>
-    <p>友達カレンダー機能を有効にした場合、Bluetooth により <strong>実際に対面した友達に限り</strong>、対面から <strong>24 時間のあいだ</strong>、その期間の日記と写真を閲覧できます。対面していない相手には表示されません。友達関係を解除すると、閲覧できる状態は直ちに終了します。この判定はサーバー側で強制しています。</p>
+<h2>5. 外部分析サービス</h2>
+<p>本アプリは、Google Analytics、Firebase Analytics 等の <strong>分析 SDK は一切利用していません</strong>。クラッシュレポートサービスも利用していません。</p>
 
-    <h2>第7条（データの保存期間）</h2>
-    <ul>
-      <li>日記コンテンツ（端末）— アンインストールまたは「すべての記録を消去」操作まで無期限保存</li>
-      <li>日記コンテンツ（クラウド）— 「すべての記録を消去」操作まで無期限保存。<strong>アプリをアンインストールしただけではクラウド上のデータは削除されません</strong>。削除をご希望の場合は、アンインストール前にアプリ内「設定」→「すべての記録を消去」を実行してください。実行せずにアンインストールされた場合は、お問い合わせ窓口までご連絡いただければ削除いたします</li>
-      <li>フレンド情報・すれ違い記録 — 友達関係の解除まで</li>
-      <li>お問い合わせ履歴 — 受信から3年間</li>
-    </ul>
+<h2>6. 端末のパーミッション</h2>
+<p>本アプリは、機能提供のため以下のパーミッションをユーザーに求めることがあります。すべてユーザー任意の許可制です。カメラと Bluetooth を許可しなくても、日記の記録と自分のカレンダーの閲覧はできます。日記には写真が必要なため、新しい日記を書くには写真ライブラリへのアクセスの許可が必要です。許可しない場合も、すでに書いた日記は見られます。</p>
+<ul>
+  <li><strong>写真ライブラリへのアクセス</strong>: その日の写真を選択するためと、共有カードを端末に保存するため。</li>
+  <li><strong>カメラ</strong>: 友達追加時の QR コード読み取りに使用。撮影画像は保存しません。</li>
+  <li><strong>Bluetooth</strong>: 友達との対面検知（§3 参照）。</li>
+</ul>
 
-    <h2>第8条（個人情報の開示・訂正・削除）</h2>
-    <p>日記コンテンツの全削除は、アプリ内「設定」→「すべての記録を消去」でお客様ご自身がいつでも実行できます（クラウド上のデータも削除されます）。そのほか、保存されているデータの開示・訂正・削除をご希望の場合は、お問い合わせ窓口までご連絡ください。本人確認の上、合理的な期間内に対応いたします。</p>
+<h2>7. データの保持と削除</h2>
+<p>本アプリの「設定」→「すべての記録を消去…」から、この端末にある日記の記録を削除できます。クラウドにある分も、あわせて削除の処理を行います。本アプリの中に保存した写真のファイルは、バージョンや状況により、端末に残ることがあります。通信や同期の状況により、クラウドの削除が後になったり、完了しなかったりすることがあります。写真のファイルは日記の本文とは別に削除するため、本文が消えたあとも写真のファイルが残ることがあります。</p>
+<p>日記の削除がクラウドで完了すると、クラウドの一行日記の本文は消去されます。同期のため、日記の日付、削除した日時、更新の番号などの記録は残ります。以前の版で削除した日記では、写真の保存場所を示す文字が残っている場合があります。</p>
+<p>この操作では、端末の写真アプリにある元の写真、友達に関する記録、対面記録、対面検知の動作の記録、友達コード、利用資格、通報の記録、匿名のアカウント ID は削除されません。友達の登録とその友達との対面記録は、友達の画面の「友達を解除する」で削除できます。友達申請と友達コードの検索の記録は、解除のあとも残ります。友達関係の解除後に同じ相手へ新しい申請を送ると、ご自身が以前に送った申請のうち、承認されたものや、解除の際に受付を終了したものの記録が、新しい申請の記録に置き換わる場合があります。友達が自分の端末に保存した内容は、当方では削除できません。</p>
+<p>対面記録は友達 1 人につき最新の 1 件だけを保持し、新しい対面で上書きします。</p>
+<p>本アプリをアンインストールしても、クラウド上のデータは残ります。日記を消したい場合は、アンインストールの前に上記の操作を行ってください。</p>
+<p>保存する期間は次のとおりです。</p>
+<ul>
+  <li><strong>日記の記録（端末）</strong>: 削除の操作をするか、本アプリをアンインストールするまで。</li>
+  <li><strong>本アプリの中に保存した写真のファイル（端末）</strong>: 日記の記録を削除したあとも残ることがあります。残ったファイルは、本アプリをアンインストールすると削除されます。</li>
+  <li><strong>日記と写真（クラウド）</strong>: 削除の操作による処理が完了するまで。</li>
+  <li><strong>対面検知の動作の記録（端末）</strong>: 新しい記録で古いものから置き換わり、本アプリをアンインストールするまで。</li>
+  <li><strong>そのほかのクラウドの記録</strong>（匿名アカウント識別子、友達コードと識別子を作るための情報、友達申請、友達コードの検索の記録、通報の記録、利用資格、同期のための記録）: 自動で消える期限は設けていません。削除のご請求は、下記のとおり受け付けます。</li>
+  <li><strong>購入と課金の記録</strong>: Apple と RevenueCat が、それぞれの定めに従って保存します。</li>
+  <li><strong>お問い合わせの内容</strong>: 受信から 3 年間。</li>
+</ul>
+<p><strong>安全管理</strong>: 端末とクラウドの間の通信は暗号化しています。日記と写真は、ご自身のアカウントと、3 章の条件を満たす友達だけが読めるよう、サーバー側で制限しています。安全管理の措置についてのご質問は、11 章の連絡先で受け付けます。</p>
+<p><strong>開示・訂正・削除などのご請求</strong>: 個人情報保護法など適用される法令に従い、保存している情報の開示、訂正、利用の停止、削除（アカウント ID を含むデータの削除を含みます）などのご請求を、11 章の連絡先で受け付けます。欧州経済領域（EEA）、英国、カリフォルニア州などにお住まいの方には、適用される法令により、アクセス、訂正、削除、処理の制限、データポータビリティなどの権利や、監督機関に苦情を申し立てる権利が認められる場合があります。これらの権利についても、同じ連絡先へお知らせください。本アプリは氏名やメールアドレスを登録しないため、ご本人のデータかどうかを確かめるための情報をお願いすることがあり、確かめられない場合はご希望に沿えないことがあります。</p>
 
-    <h2>第9条（GDPR・CCPA への対応）</h2>
-    <p>欧州経済領域（EEA）・英国・カリフォルニア州にお住まいのお客様には、GDPR・CCPA に基づく権利（データへのアクセス・訂正・削除・処理の制限・データポータビリティ等）が認められます。これらの権利行使については、お問い合わせ窓口までご連絡ください。</p>
-    <p>本アプリのデータは Supabase（AWS 東京リージョン）に保存されます。日本国外から利用される場合、データは日本国内のサーバーに保存されます。</p>
+<h2>8. データの所在地</h2>
+<p>クラウドデータは Supabase の東京 (ap-northeast-1) リージョンで保管されます。</p>
 
-    <h2>第10条（13歳未満のユーザーについて）</h2>
-    <p>本アプリは <strong>13歳未満のお子様による利用を想定していません</strong>。本アプリは App Store のレーティング「4+」ですが、Apple Kids Category には分類されておらず、子供向けに設計・販売されているものではありません。13歳未満のお子様が本アプリを利用していることを当社が認識した場合、当該お子様に関するデータを速やかに削除します。</p>
+<h2>9. 子どものプライバシー</h2>
+<p>本アプリは 13 歳未満の児童を対象としていません。13 歳未満の児童から意図的に個人情報を収集することはありません。13 歳未満の児童の情報を取得していると分かった場合は、適用される法令に従って確認し、削除などの対応を行います。お気づきの保護者の方は、11 章の連絡先へお知らせください。</p>
 
-    <h2>第11条（お問い合わせ窓口）</h2>
-    <p>
-      Up the Moon合同会社<br>
-      〒470-0162 愛知県愛知郡東郷町大字春木字太子30番地 センチュリー太子別棟店舗2B<br>
-      お問い合わせ: <a href="../../contact.html" style="color:var(--gold);">お問い合わせフォーム</a> / <a href="mailto:support@upthemoon.co.jp?subject=%E3%80%90Quilltsuki%E3%80%91%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" style="color:var(--gold);">support@upthemoon.co.jp</a>
-    </p>
+<h2>10. ポリシーの変更</h2>
+<p>本ポリシーの内容は、必要に応じて改定されることがあります。重要な変更がある場合、本アプリまたは本ページで通知します。</p>
 
-    <h2>第12条（改定）</h2>
-    <p>当社は必要に応じて本ポリシーを改定することがあります。重要な変更がある場合は、本アプリ起動時に通知します。改定後の内容は本ページにて公表します。</p>
+<h2>11. お問い合わせ</h2>
+<p>本ポリシーに関するお問い合わせとご請求は、以下までご連絡ください。</p>
+<p>Up the Moon 合同会社<br>
+〒470-0162 愛知県愛知郡東郷町大字春木字太子30番地 センチュリー太子別棟店舗2B<br>
+<a href="https://upthemoon.co.jp/contact.html">お問い合わせフォーム</a> / <a href="mailto:support@upthemoon.co.jp">support@upthemoon.co.jp</a><br>
+代表者名などは <a href="https://upthemoon.co.jp/tokushoho.html">特定商取引法に基づく表記</a> に記載しています。</p>
+</div>
 
-    <hr>
-    <p style="text-align: right; color: var(--gray-400); font-size: 13px;">
-      最終更新: 2026年12月15日<br>
-      アプリバージョン: v2.0 以降<br>
-      Up the Moon合同会社
-    </p>
+<hr>
+
+<div id="en" lang="en">
+<h1 style="margin-bottom:24px;">Quilltsuki Privacy Policy</h1>
+<p class="meta">Last updated: December 24, 2026 / Effective: December 24, 2026 (v2.2)</p>
+
+<p>This Privacy Policy explains how Up the Moon LLC ("we", "us") handles user data in the mobile application "Quilltsuki" (the "App"). This revision reflects the v2.0 update, which adds the Friend Calendar feature and cloud backup. This revision describes the update check added in v2.2.0 on iOS and updates the advertising section, as ads were removed in v2.0.3.</p>
+
+<h2>1. Our principle</h2>
+<p>The App stores your photos and one-line entries <strong>both on your device and in our cloud (Supabase)</strong>. The cloud copy is created automatically when you save an entry and is used to fetch a photo again on the same device if its file can no longer be read, and for the Friend Calendar feature. The App currently has no feature to move your diary to another device. Current versions do not share your data with any advertising network or analytics provider.</p>
+
+<h2>2. Data we handle</h2>
+<table>
+  <thead><tr><th>Data</th><th>Purpose</th><th>Where stored</th></tr></thead>
+  <tbody>
+    <tr><td>Photos (chosen from your photo library)</td><td>Core features: one photo + one line per day, re-fetching photos on the same device, friend calendar viewing</td><td>On-device + Supabase Storage (Tokyo region)</td></tr>
+    <tr><td>Text (your one-line entries and their recorded time)</td><td>Same as above</td><td>On-device + Supabase Database (Tokyo region)</td></tr>
+    <tr><td>Anonymous account identifier (auto-generated UUID)</td><td>To associate cloud data with you. The App does not ask you to register a name, email address or similar details.</td><td>Supabase Auth</td></tr>
+    <tr><td>Friend code (8-character random alphanumeric)</td><td>Adding friends. Your code is used when you give it to someone by manual input or QR code.</td><td>Supabase Database</td></tr>
+    <tr><td>Per-account information used to create encounter detection identifiers</td><td>Creating the identifiers that change every 15 minutes and checking whether they belong to a friend</td><td>Supabase Database</td></tr>
+    <tr><td>Friend records (your friends and the names you give them, friend requests, and a log of the friend codes you searched for)</td><td>Adding friends, and preventing brute-force guessing of friend codes</td><td>Supabase Database</td></tr>
+    <tr><td>Temporary Bluetooth identifier (an anonymous identifier that changes every 15 minutes), the time window of detection, and signal strength</td><td>Detecting encounters with friends. See Section 3.</td><td>Sent to our server for matching. On the server, we store which friend, the time and the signal strength, and only when a friend is confirmed.</td></tr>
+    <tr><td>Encounter detection activity log (time of detection, part of the identifier, signal strength and operating status). It may include part of the identifiers of people who are not your friends.</td><td>Checking that encounter detection works correctly</td><td>On-device only (the latest 50 records). This log is not sent to us.</td></tr>
+    <tr><td>Reports (the anonymous account identifiers of the person reporting and the person reported, the type and date of the content, and the time)</td><td>Responding to inappropriate content (only if you submit a report)</td><td>Supabase Database</td></tr>
+    <tr><td>Purchase status (whether you have Quilltsuki Pro, your anonymous account identifier, and purchase records)</td><td>Providing paid features and restoring purchases</td><td>RevenueCat</td></tr>
+    <tr><td>Eligibility (whether you have special benefits, and your plan status)</td><td>Providing paid features and benefits</td><td>Supabase Database</td></tr>
+    <tr><td>Inquiries (your email address, message and anything else you send us)</td><td>Responding to you (only if you contact us)</td><td>Our email</td></tr>
+  </tbody>
+</table>
+<p>Before uploading photos to the cloud, we re-encode them to remove EXIF metadata, such as capture location. If this processing fails, we do not upload the photo.</p>
+
+<h2>3. Friend Calendar feature and Bluetooth</h2>
+<p>The Friend Calendar feature added in v2.0 detects, via Bluetooth Low Energy, that another user was physically near you. For <strong>24 hours</strong> after the most recent encounter is detected, each user can load the other's calendar. This includes past entries, not only entries from the day you met.</p>
+<ul>
+  <li><strong>What is broadcast over Bluetooth</strong>: an anonymous identifier that changes every 15 minutes, and a fixed number indicating that the signal is from Quilltsuki. Photos, entries and friend codes are not broadcast.</li>
+  <li><strong>What is sent to our server</strong>: identifiers received nearby, the time window and the signal strength, sent from your anonymous account so that we can check whether they belong to one of your registered friends.</li>
+  <li><strong>Identifiers of people who are not your friends</strong> are not recorded in our server's database after this check. Part of an identifier may remain in the activity log on your device (see Section 2).</li>
+  <li><strong>What we store when a friend is confirmed</strong>: the friend's anonymous account identifier, the time of the encounter and the signal strength. We do not store coordinates, device names, or MAC addresses.</li>
+  <li><strong>Encounter detection does not use location information.</strong> The App does not obtain your device's location.</li>
+  <li><strong>Once 24 hours have passed since the most recent encounter, or the friend has been removed, the calendar can no longer be newly loaded</strong>. This is restricted on our server. Entries and photos that were already loaded may remain visible for a while as temporary data. The temporary address issued to display a photo is valid for up to one hour after it is issued, so the photo may still be opened during that time. We cannot delete content that a friend has saved themselves, for example by taking a screenshot.</li>
+  <li><strong>How to disable</strong>: iOS Settings → Quilltsuki → Bluetooth off. Encounter detection stops completely. Diary writing, your own calendar, and in-app purchases remain available.</li>
+</ul>
+
+<h2>4. Third-party sharing</h2>
+<p>We do not sell personal information or disclose it to third parties for advertising. The Friend Calendar shares entries and photos with friends under the conditions in Section 3. If you choose an external service when sharing a Share Card, the image is sent to that destination.</p>
+<p>We may also disclose information where permitted by law, for example where required by law, or where necessary to protect a person's life, body or property and it is difficult to obtain consent.</p>
+<p>We use the following services to operate the App.</p>
+<ul>
+  <li><strong>Supabase (Database / Storage / Auth)</strong>: stores diary data and friend records in the Tokyo region. <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase Privacy Policy</a></li>
+  <li><strong>RevenueCat</strong>: in-app purchase management for Quilltsuki Pro. We do not receive your Apple ID or credit card details (handled by Apple). <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a></li>
+  <li><strong>Apple (App Store)</strong>: distribution of the App and processing of in-app purchases.</li>
+  <li><strong>Apple (public App Store information)</strong>: starting with v2.2.0 on iOS, the App retrieves public App Store information, normally no more than once every 24 hours, to check whether a new version is available. The only value the App includes in the request is Quilltsuki's App Store ID. Photos, entries, and your anonymous account identifier are not sent. As with any internet connection, Apple receives connection details such as your IP address. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a></li>
+</ul>
+<p>Advertising: ads were removed in v2.0.3. Current versions show no ads and do not use the advertising identifier (IDFA). Some iOS versions before v2.0.3 may show Google AdMob banner ads to free users. Those versions use the advertising identifier only if you grant permission.</p>
+
+<h2>5. External analytics</h2>
+<p>The App does <strong>not</strong> use any analytics SDK (Google Analytics, Firebase Analytics, etc.) or crash reporting service.</p>
+
+<h2>6. Device permissions</h2>
+<p>The App may request the following permissions. All are opt-in. You can write diary entries and view your own calendar without allowing the camera or Bluetooth. Each entry needs a photo, so photo library access is required to write a new entry. If you do not allow it, you can still view the entries you have already written.</p>
+<ul>
+  <li><strong>Photo library access</strong>: to pick the photo of the day, and to save Share Cards to your device.</li>
+  <li><strong>Camera</strong>: to scan a friend's QR code. We do not save captured images.</li>
+  <li><strong>Bluetooth</strong>: for friend encounter detection (see §3).</li>
+</ul>
+
+<h2>7. Data retention and deletion</h2>
+<p>You can delete the diary records on this device from "Settings" → "Erase all entries…" in the App. The App also processes the deletion of the copies stored in the cloud. Depending on the version and the circumstances, photo files saved inside the App may remain on the device. Depending on your connection and the state of syncing, deletion from the cloud may be delayed or may not complete. Photo files are deleted separately from the text of an entry, so a photo file may remain after the text has been erased.</p>
+<p>Once the deletion of an entry has completed in the cloud, the text of the one-line diary stored in the cloud is erased. For syncing, records such as the date of the entry, the time of deletion and the revision number remain. For entries deleted with an earlier version of the App, text indicating where a photo was stored may remain.</p>
+<p>This operation does not delete the original photos in your device's photo library, friend records, encounter records, the encounter detection activity log, your friend code, eligibility, reports, or your anonymous account ID. You can delete a friend and the encounter records with that friend by choosing to remove the friend on the friend screen. Friend requests and the log of friend code searches remain after a friend is removed. After a friendship is removed, if you send a new request to the same person, it may replace the record of a request you previously sent that was accepted or closed when the friendship was removed. We cannot delete content that a friend has saved on their own device.</p>
+<p>We keep only the most recent encounter record for each friend, and overwrite it with each new encounter.</p>
+<p>Data in the cloud remains even if you uninstall the App. If you want to delete your diary, please do the above before uninstalling.</p>
+<p>We keep data for the following periods.</p>
+<ul>
+  <li><strong>Diary records (on-device)</strong>: until you delete them or uninstall the App.</li>
+  <li><strong>Photo files saved inside the App (on-device)</strong>: these may remain after you delete the diary records. Any remaining files are removed when you uninstall the App.</li>
+  <li><strong>Entries and photos (cloud)</strong>: until the deletion you request in the App has completed.</li>
+  <li><strong>Encounter detection activity log (on-device)</strong>: older records are replaced by new ones, and the log remains until you uninstall the App.</li>
+  <li><strong>Other cloud records</strong> (anonymous account identifier, friend code and the information used to create identifiers, friend requests, the log of friend code searches, reports, eligibility, and records for syncing): there is no automatic expiry. You can request deletion as described below.</li>
+  <li><strong>Purchase and billing records</strong>: kept by Apple and RevenueCat under their own terms.</li>
+  <li><strong>Inquiries</strong>: three years from receipt.</li>
+</ul>
+<p><strong>Security</strong>: communication between your device and the cloud is encrypted. Our server restricts entries and photos so that only your own account, and friends who meet the conditions in Section 3, can read them. You can ask about our security measures at the contact details in Section 11.</p>
+<p><strong>Requests for access, correction, deletion and similar</strong>: in accordance with applicable law, including Japan's Act on the Protection of Personal Information, we accept requests for access to, correction of, suspension of use of, or deletion of the information we store (including deletion of data that contains your account ID) at the contact details in Section 11. If you live in the European Economic Area (EEA), the United Kingdom, California or another region with similar laws, applicable law may give you rights such as access, correction, deletion, restriction of processing and data portability, and the right to lodge a complaint with a supervisory authority. Please use the same contact details for these rights. Because the App does not register your name or email address, we may ask you for information to confirm that the data is yours, and may be unable to fulfil your request if we cannot confirm it.</p>
+
+<h2>8. Data location</h2>
+<p>Cloud data is stored in Supabase's Tokyo (ap-northeast-1) region.</p>
+
+<h2>9. Children's privacy</h2>
+<p>The App is not directed at children under 13. We do not knowingly collect personal information from children under 13. If we learn that we hold information about a child under 13, we will look into it and take action, such as deleting it, in accordance with applicable law. If you are a parent or guardian and become aware of this, please contact us using the details in Section 11.</p>
+
+<h2>10. Changes to this policy</h2>
+<p>We may revise this policy as needed. Material changes will be announced in the App or on this page.</p>
+
+<h2>11. Contact</h2>
+<p>For questions and requests about this policy, please contact:</p>
+<p>Up the Moon LLC (Up the Moon 合同会社)<br>
+Century Taishi Annex Store 2B, 30 Taishi, Haruki, Togo-cho, Aichi-gun, Aichi 470-0162, Japan<br>
+<a href="https://upthemoon.co.jp/contact.html">Contact form (in Japanese)</a> / <a href="mailto:support@upthemoon.co.jp">support@upthemoon.co.jp</a><br>
+The name of our representative and other details are listed in our <a href="https://upthemoon.co.jp/tokushoho.html">legal notice (in Japanese)</a>.</p>
+</div>
   </article>
 </section>
 
