@@ -106,7 +106,7 @@
 <p>本アプリは、Google Analytics、Firebase Analytics 等の <strong>分析 SDK は一切利用していません</strong>。クラッシュレポートサービスも利用していません。</p>
 
 <h2>6. 端末のパーミッション</h2>
-<p>本アプリは、機能提供のため以下のパーミッションをユーザーに求めることがあります。すべてユーザー任意の許可制で、拒否した場合でも本アプリの基本機能（日記の記録・自分のカレンダー）は利用可能です。</p>
+<p>本アプリは、機能提供のため以下のパーミッションをユーザーに求めることがあります。すべてユーザー任意の許可制です。カメラと Bluetooth を許可しなくても、日記の記録と自分のカレンダーの閲覧はできます。日記には写真が必要なため、新しい日記を書くには写真ライブラリへのアクセスの許可が必要です。許可しない場合も、すでに書いた日記は見られます。</p>
 <ul>
   <li><strong>写真ライブラリへのアクセス</strong>: その日の写真を選択するためと、共有カードを端末に保存するため。</li>
   <li><strong>カメラ</strong>: 友達追加時の QR コード読み取りに使用。撮影画像は保存しません。</li>
@@ -114,17 +114,19 @@
 </ul>
 
 <h2>7. データの保持と削除</h2>
-<p>本アプリの「設定」→「すべての記録を消去…」から、この端末にある日記と、それに関連する写真の削除を行えます。クラウドにある分も、あわせて削除の処理を行います。通信や同期の状況により、クラウドの削除が後になったり、完了しなかったりすることがあります。写真のファイルは日記の本文とは別に削除するため、本文が消えたあとも写真のファイルが残ることがあります。</p>
+<p>本アプリの「設定」→「すべての記録を消去…」から、この端末にある日記の記録を削除できます。クラウドにある分も、あわせて削除の処理を行います。本アプリの中に保存した写真のファイルは、バージョンや状況により、端末に残ることがあります。通信や同期の状況により、クラウドの削除が後になったり、完了しなかったりすることがあります。写真のファイルは日記の本文とは別に削除するため、本文が消えたあとも写真のファイルが残ることがあります。</p>
 <p>日記の削除がクラウドで完了すると、クラウドの一行日記の本文は消去されます。同期のため、日記の日付、削除した日時、更新の番号などの記録は残ります。以前の版で削除した日記では、写真の保存場所を示す文字が残っている場合があります。</p>
 <p>この操作では、端末の写真アプリにある元の写真、友達に関する記録、対面記録、対面検知の動作の記録、友達コード、利用資格、通報の記録、匿名のアカウント ID は削除されません。友達の登録とその友達との対面記録は、友達の画面の「友達を解除する」で削除できます。友達申請と友達コードの検索の記録は、解除のあとも残ります。友達が自分の端末に保存した内容は、当方では削除できません。</p>
 <p>対面記録は友達 1 人につき最新の 1 件だけを保持し、新しい対面で上書きします。</p>
 <p>本アプリをアンインストールしても、クラウド上のデータは残ります。日記を消したい場合は、アンインストールの前に上記の操作を行ってください。</p>
 <p>保存する期間は次のとおりです。</p>
 <ul>
-  <li><strong>日記と写真（端末）</strong>: 削除の操作をするか、本アプリをアンインストールするまで。</li>
+  <li><strong>日記の記録（端末）</strong>: 削除の操作をするか、本アプリをアンインストールするまで。</li>
+  <li><strong>本アプリの中に保存した写真のファイル（端末）</strong>: 日記の記録を削除したあとも残ることがあります。残ったファイルは、本アプリをアンインストールすると削除されます。</li>
   <li><strong>日記と写真（クラウド）</strong>: 削除の操作による処理が完了するまで。</li>
   <li><strong>対面検知の動作の記録（端末）</strong>: 新しい記録で古いものから置き換わり、本アプリをアンインストールするまで。</li>
-  <li><strong>そのほかのクラウドの記録</strong>（匿名アカウント識別子、友達コードと識別子を作るための情報、友達申請、友達コードの検索の記録、通報の記録、利用資格、同期のための記録）: 自動で消える期限は設けていません。下記のご請求を受けて削除するまで保存します。</li>
+  <li><strong>そのほかのクラウドの記録</strong>（匿名アカウント識別子、友達コードと識別子を作るための情報、友達申請、友達コードの検索の記録、通報の記録、利用資格、同期のための記録）: 自動で消える期限は設けていません。削除のご請求は、下記のとおり受け付けます。</li>
+  <li><strong>購入と課金の記録</strong>: Apple と RevenueCat が、それぞれの定めに従って保存します。</li>
   <li><strong>お問い合わせの内容</strong>: 受信から 3 年間。</li>
 </ul>
 <p><strong>安全管理</strong>: 端末とクラウドの間の通信は暗号化しています。日記と写真は、ご自身のアカウントと、3 章の条件を満たす友達だけが読めるよう、サーバー側で制限しています。安全管理の措置についてのご質問は、11 章の連絡先で受け付けます。</p>
@@ -206,7 +208,7 @@
 <p>The App does <strong>not</strong> use any analytics SDK (Google Analytics, Firebase Analytics, etc.) or crash reporting service.</p>
 
 <h2>6. Device permissions</h2>
-<p>The App may request the following permissions. All are opt-in, and the core features (writing diary entries, viewing your own calendar) work even if you decline.</p>
+<p>The App may request the following permissions. All are opt-in. You can write diary entries and view your own calendar without allowing the camera or Bluetooth. Each entry needs a photo, so photo library access is required to write a new entry. If you do not allow it, you can still view the entries you have already written.</p>
 <ul>
   <li><strong>Photo library access</strong>: to pick the photo of the day, and to save Share Cards to your device.</li>
   <li><strong>Camera</strong>: to scan a friend's QR code. We do not save captured images.</li>
@@ -214,17 +216,19 @@
 </ul>
 
 <h2>7. Data retention and deletion</h2>
-<p>You can delete the diary entries on this device and their related photos from "Settings" → "Erase all entries…" in the App. The App also processes the deletion of the copies stored in the cloud. Depending on your connection and the state of syncing, deletion from the cloud may be delayed or may not complete. Photo files are deleted separately from the text of an entry, so a photo file may remain after the text has been erased.</p>
+<p>You can delete the diary records on this device from "Settings" → "Erase all entries…" in the App. The App also processes the deletion of the copies stored in the cloud. Depending on the version and the circumstances, photo files saved inside the App may remain on the device. Depending on your connection and the state of syncing, deletion from the cloud may be delayed or may not complete. Photo files are deleted separately from the text of an entry, so a photo file may remain after the text has been erased.</p>
 <p>Once the deletion of an entry has completed in the cloud, the text of the one-line diary stored in the cloud is erased. For syncing, records such as the date of the entry, the time of deletion and the revision number remain. For entries deleted with an earlier version of the App, text indicating where a photo was stored may remain.</p>
 <p>This operation does not delete the original photos in your device's photo library, friend records, encounter records, the encounter detection activity log, your friend code, eligibility, reports, or your anonymous account ID. You can delete a friend and the encounter records with that friend by choosing to remove the friend on the friend screen. Friend requests and the log of friend code searches remain after a friend is removed. We cannot delete content that a friend has saved on their own device.</p>
 <p>We keep only the most recent encounter record for each friend, and overwrite it with each new encounter.</p>
 <p>Data in the cloud remains even if you uninstall the App. If you want to delete your diary, please do the above before uninstalling.</p>
 <p>We keep data for the following periods.</p>
 <ul>
-  <li><strong>Entries and photos (on-device)</strong>: until you delete them or uninstall the App.</li>
+  <li><strong>Diary records (on-device)</strong>: until you delete them or uninstall the App.</li>
+  <li><strong>Photo files saved inside the App (on-device)</strong>: these may remain after you delete the diary records. Any remaining files are removed when you uninstall the App.</li>
   <li><strong>Entries and photos (cloud)</strong>: until the deletion you request in the App has completed.</li>
   <li><strong>Encounter detection activity log (on-device)</strong>: older records are replaced by new ones, and the log remains until you uninstall the App.</li>
-  <li><strong>Other cloud records</strong> (anonymous account identifier, friend code and the information used to create identifiers, friend requests, the log of friend code searches, reports, eligibility, and records for syncing): there is no automatic expiry. We keep them until we delete them in response to a request described below.</li>
+  <li><strong>Other cloud records</strong> (anonymous account identifier, friend code and the information used to create identifiers, friend requests, the log of friend code searches, reports, eligibility, and records for syncing): there is no automatic expiry. You can request deletion as described below.</li>
+  <li><strong>Purchase and billing records</strong>: kept by Apple and RevenueCat under their own terms.</li>
   <li><strong>Inquiries</strong>: three years from receipt.</li>
 </ul>
 <p><strong>Security</strong>: communication between your device and the cloud is encrypted. Our server restricts entries and photos so that only your own account, and friends who meet the conditions in Section 3, can read them. You can ask about our security measures at the contact details in Section 11.</p>
