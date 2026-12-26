@@ -163,9 +163,8 @@
 .group { padding-top: 40px !important; padding-bottom: 24px !important; }
 .group > h2 { font-family: var(--serif-jp); font-weight: 500; font-size: clamp(22px, 3vw, 28px); letter-spacing: 0.04em; margin-bottom: 20px; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
-.app:focus { outline: none; }
+.app:focus-visible { outline: 2px solid var(--black); outline-offset: 4px; }
 .need { text-wrap: balance; font-size: 14px; line-height: 1.7; font-weight: 500; margin-top: 4px; }
-.os-android [data-store="android"], .os-ios [data-store="ios"] { order: -1; }
 .os-android [data-store="ios"], .os-ios [data-store="android"] { background: transparent; border-color: var(--black); }
 .app { display: grid; grid-template-columns: minmax(0, 1fr) 132px; column-gap: 24px; background: var(--white); border: 1px solid var(--gray-200); padding: 24px 24px 12px; scroll-margin-top: 80px; }
 .app-head { grid-column: 1; display: flex; gap: 16px; align-items: center; }
@@ -314,7 +313,7 @@
         </ul>
       </div>
   </nav>
-  <p class="tax">料金はすべて税込です（2026年12月時点）。</p>
+  <p class="tax">料金はすべて税込です（2026年12月時点）。無料お試しは、初めて使う方が対象です。</p>
 </section>
 
 <section class="block group" aria-labelledby="g-work">
@@ -362,7 +361,7 @@
           </div>
         </header>
         <div class="app-main">
-          <p class="platform">iPhone / Android</p>
+          <p class="platform">iPhone / iPad / Android</p>
           <p class="need">出勤や人工を Excelや紙でまとめている人に</p>
           <p class="price">社員5名まで無料（PDFに「無料版」の透かし入り）。Proは月¥1,500 / 年¥15,000。</p>
           <div class="actions">
@@ -430,7 +429,7 @@
           </div>
         </header>
         <div class="app-main">
-          <p class="platform">iPhone / Android</p>
+          <p class="platform">iPhone / iPad / Android</p>
           <p class="need">月の表示に予定が入りきらない人に</p>
           <p class="price">基本機能は無料。Plusは月¥480 / 年¥4,800（30日間無料お試しつき）。</p>
           <div class="actions">
@@ -464,7 +463,7 @@
         <div class="app-main">
           <p class="platform">iPhone</p>
           <p class="need">日記がいつも続かない人に</p>
-          <p class="price">記録・閲覧とA4縦のPDFは無料。Proは月¥480 / 年¥3,800で、フォトブックのデザインとサイズが増えます。</p>
+          <p class="price">記録・閲覧とClassicのPDF（A4縦）は無料。Proは月¥480 / 年¥3,800で、フォトブックのデザインとサイズが増えます。</p>
           <div class="actions">
             <a class="btn-cta btn-cta-primary" href="https://apps.apple.com/jp/app/quilltsuki/id6772932240" target="_blank" rel="noopener" aria-label="App Store（Quilltsuki）" data-store="ios">App Store</a>
           </div>
@@ -523,7 +522,7 @@
           </div>
         </header>
         <div class="app-main">
-          <p class="platform">iPhone / Android</p>
+          <p class="platform">iPhone / iPad / Android</p>
           <p class="need">水やりの日をつい忘れる人に</p>
           <p class="price">基本機能は無料。端末間で同期できるプレミアムは年¥780。</p>
           <div class="actions">
@@ -555,7 +554,7 @@
           </div>
         </header>
         <div class="app-main">
-          <p class="platform">iPhone</p>
+          <p class="platform">iPhone / iPad</p>
           <p class="need">なかなか机に向かえない人に</p>
           <p class="price">無料</p>
           <div class="actions">
@@ -662,5 +661,10 @@
 </footer>
 
 <script src="assets/main.js" defer></script>
+<script>
+if (document.documentElement.classList.contains('os-android')) {
+  document.querySelectorAll('.actions [data-store="android"]').forEach(function (a) { a.parentNode.prepend(a); });
+}
+</script>
 </body>
 </html>
