@@ -750,8 +750,11 @@ body.js-ready .value-item.is-in .num::after {
 
 /* ---------- Custom cursor (UM brand gold・goo blob) ---------- */
 @media (hover: hover) and (pointer: fine) {
-  body { cursor: none; }
-  a, button, [role="button"], input, textarea, select, label { cursor: none; }
+  /* 代わりの矢印が動き出したページだけ、元の矢印を消す (cursor-on は main.js が付ける) */
+  body.cursor-on { cursor: none; }
+  :where(.cursor-on) a, :where(.cursor-on) button, :where(.cursor-on) [role="button"],
+  :where(.cursor-on) input, :where(.cursor-on) textarea, :where(.cursor-on) select, :where(.cursor-on) label { cursor: none; }
+  body:not(.cursor-on) .cursor { display: none; }
   .cursor {
     position: fixed;
     top: 0; left: 0;
@@ -881,6 +884,14 @@ body.js-ready .value-item.is-in .num::after {
 @keyframes loaderOut {
   0%   { transform: translateY(0); opacity: 1; }
   100% { transform: translateY(-100%); opacity: 0; }
+}
+/* main.js が読み込めなかったときも、幕を自分で外す (main.js 側の上限 5 秒より後) */
+body:not(.js-ready) .loader {
+  animation: loaderFailsafe 0.9s cubic-bezier(0.65, 0, 0.35, 1) 6s forwards;
+}
+@keyframes loaderFailsafe {
+  0%   { transform: translateY(0); opacity: 1; visibility: visible; }
+  100% { transform: translateY(-100%); opacity: 0; visibility: hidden; }
 }
 
 /* Reduced motion — 全アニメ無効化 (アクセシビリティ・乗り物酔い配慮) */

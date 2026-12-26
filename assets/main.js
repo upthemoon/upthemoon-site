@@ -1,6 +1,10 @@
 // Up the Moon corporate site — main interactions
 // Loader / Custom cursor / Stagger reveal / Hero 3D tilt
 (function() {
+  // main.js が遅れて届き、CSS が先に幕を外し始めていたら、幕を出し直さない (js-ready を付ける前に見る)
+  var loader = document.getElementById('loader');
+  var loaderGone = !!loader && getComputedStyle(loader).opacity !== '1';
+
   // ── Mark JS ready (gate for fade-up / hero-cta / stagger / shimmer) ──
   document.body.classList.add('js-ready');
 
@@ -8,11 +12,10 @@
   var isCoarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
   // ── Loader fade-out (initial reveal only — sessionStorage skip on subsequent navigation) ──
-  var loader = document.getElementById('loader');
   if (loader) {
     var alreadySeen = false;
     try { alreadySeen = sessionStorage.getItem('um-loader-seen') === '1'; } catch (e) {}
-    if (reduce || alreadySeen) {
+    if (reduce || alreadySeen || loaderGone) {
       loader.parentNode && loader.parentNode.removeChild(loader);
     } else {
       var dismissed = false;
@@ -60,6 +63,7 @@
   if (!isCoarse && !reduce) {
     var cursor = document.querySelector('.cursor');
     if (cursor) {
+      document.body.classList.add('cursor-on');
       var dot = cursor.querySelector('.cursor-dot');
       var ring = cursor.querySelector('.cursor-ring');
       var mx = window.innerWidth / 2, my = window.innerHeight / 2;
