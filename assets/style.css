@@ -878,15 +878,16 @@ body.js-ready .value-item.is-in .num::after {
 @keyframes loaderSubIn  { to { opacity: 1; } }
 @keyframes loaderBar    { to { transform: translateX(0); } }
 .loader.is-done {
-  animation: loaderOut 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: loaderFailsafe 0.9s cubic-bezier(0.65, 0, 0.35, 1) 6s forwards, loaderOut 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
   pointer-events: none;
 }
 @keyframes loaderOut {
   0%   { transform: translateY(0); opacity: 1; }
   100% { transform: translateY(-100%); opacity: 0; }
 }
-/* main.js が読み込めなかったときも、幕を自分で外す (main.js 側の上限 5 秒より後) */
-body:not(.js-ready) .loader {
+/* main.js が来なくても遅れて来ても、6 秒で幕を自分で外す。
+   main.js の印 (js-ready) を条件にしない。.is-done にも同じ動きを残し、外れた幕が出直さないようにする */
+.loader {
   animation: loaderFailsafe 0.9s cubic-bezier(0.65, 0, 0.35, 1) 6s forwards;
 }
 @keyframes loaderFailsafe {
