@@ -1,10 +1,10 @@
 /**
- * Up the Moon — Browser locale auto-redirect (client-side)
+ * Up the Moon — 言語の切り替え (client-side)
  * 2026-05-29 主任シエル実装
  *
  * 動作:
- * - 初回訪問時のみ browser locale 検出 → ja 以外なら /en/ に redirect
- * - LocalStorage に「ユーザー手動選択」を覚えたら以降は自動 redirect しない
+ * - ブラウザの言語では転送しない (検索の巡回が日本語のトップを読めなくなるのを避ける・2026-12-27)
+ * - 言語を手で選んだ人だけ、次に開いたときに選んだ言語のトップへ移す
  * - 言語切替ボタン (setLanguage('ja' | 'en')) は手動選択を記録
  *
  * GitHub Pages は静的ホスティングのため client-side で redirect する設計
@@ -30,17 +30,6 @@
     }
     return;
   }
-
-  // 初回訪問: browser locale 検出
-  var browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-  var wantsJa = browserLang.indexOf('ja') === 0;
-
-  if (!wantsJa && isJa) {
-    // 非日本語ブラウザ・日本語 path → 英語版に redirect
-    window.location.replace('/en' + (path === '/' ? '/' : path));
-  }
-  // 日本語ブラウザは何もしない (デフォルト日本語のまま)
-  // 英語ブラウザで /en/ にいる場合も何もしない (既に正しい言語)
 })();
 
 // 手動切替ボタン用 (グローバル関数)
